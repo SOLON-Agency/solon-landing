@@ -5,6 +5,12 @@
 - The pre-commit hook rebuilds and stages blog content, minified assets, HTML cache-busting query strings, the homepage, and sitemap. Inspect the working tree before committing and do not stage unrelated user changes.
 - Asset cache-busting (`?v=<content-hash>` on CSS/JS/vendor refs) is applied by `scripts/stamp-asset-refs.js`, invoked from `npm run minify` and from `scripts/build.js`. New CSS/JS files are picked up by path, not an allowlist; add the HTML tag and remminify.
 
+## Page aliases
+
+- `/programare/` must stay a **byte-identical copy** of `programare-consultanta-gratuita/index.html` (a real page at the short URL, not an Apache redirect). After editing the booking page, run `node scripts/sync-programare-alias.js`; the pre-commit hook runs the same script and stages `programare/index.html`.
+- Canonical, `og:url`, and Twitter URL meta tags on the alias still point at `https://solon.agency/programare-consultanta-gratuita/`.
+- Do **not** add `/programare` to `sitemap.xml`, IndexNow, `llms.txt`, or a redirect rule.
+
 ## Blog post front-matter
 
 A post PR should add the markdown file and then regenerate with `node scripts/build.js && node scripts/update-homepage-blog-carousel.js`. Do not hand-edit `blog/index.html` or the homepage carousel.
