@@ -62,5 +62,9 @@ done
 # Cache-busting ?v= tokens on HTML (including pages minify stamped)
 git ls-files | grep -E '\.html$' | xargs -r git add
 
+# Keep /programare identical to the booking page (alias, not a redirect, not in the sitemap)
+node scripts/sync-programare-alias.js
+git add programare/index.html
+
 node scripts/update-sitemap.js
 git add sitemap.xml

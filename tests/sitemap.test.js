@@ -495,3 +495,25 @@ test("--from-git dates changed pages and leaves noise-only pages on their stored
   fs.rmSync(shallow, { recursive: true, force: true });
   assert.equal(fs.readFileSync(SITEMAP, "utf8"), realBefore);
 });
+
+test("programare alias matches the booking page and stays out of the sitemap", () => {
+  const source = path.join(ROOT, "programare-consultanta-gratuita", "index.html");
+  const alias = path.join(ROOT, "programare", "index.html");
+  const sitemap = fs.readFileSync(SITEMAP, "utf8");
+
+  assert.ok(fs.existsSync(alias), "programare/index.html must exist");
+  const sourceBuf = fs.readFileSync(source);
+  const aliasBuf = fs.readFileSync(alias);
+  assert.ok(sourceBuf.equals(aliasBuf), "alias must be byte-identical to the booking page");
+
+  const aliasHtml = aliasBuf.toString("utf8");
+  const canonicalMatch = aliasHtml.match(/<link[^>]+rel=["']canonical["'][^>]*href=["']([^"']+)["']/i)
+    || aliasHtml.match(/<link[^>]+href=["']([^"']+)["'][^>]*rel=["']canonical["']/i);
+  assert.ok(canonicalMatch, "alias must have a canonical link");
+  assert.equal(canonicalMatch[1].trim(), `${BASE_URL}/programare-consultanta-gratuita/`);
+
+  assert.equal(sitemap.includes(`${BASE_URL}/programare<`), false);
+  assert.equal(sitemap.includes(`${BASE_URL}/programare/`), false);
+  assert.equal(sitemap.includes(`${BASE_URL}/programare"`), false);
+  assert.ok(sitemap.includes("<loc>https://solon.agency/programare-consultanta-gratuita/</loc>"));
+});
