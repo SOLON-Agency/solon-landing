@@ -1,5 +1,26 @@
 [
   {
+    "title": "Asistent AI local și privat pentru avocați",
+    "date": "2026-11-24",
+    "slug": "asistent-ai-local-privat-pentru-avocati",
+    "description": "Ghid complet de rulare a modelelor AI locale în cabinet: confidențialitate absolută, sinteză de dosare offline și protecția secretului profesional.",
+    "read_time": 14,
+    "categories": [
+      "legaltech",
+      "inteligenta-artificiala",
+      "securitate"
+    ],
+    "tags": [
+      "ai local",
+      "avocați",
+      "securitate",
+      "secret profesional",
+      "legaltech",
+      "confidențialitate"
+    ],
+    "url": "asistent-ai-local-privat-pentru-avocati/"
+  },
+  {
     "title": "Bannerul de cookies pe website-ul cabinetului: ce reguli se aplică azi și ce propune Digital Omnibus",
     "date": "2026-10-30",
     "date_modified": "2026-10-30",
@@ -539,28 +560,6 @@
       "productivitate"
     ],
     "url": "gestionarea-cunostintelor-juridice-knowledge-management/"
-  },
-  {
-    "title": "Asistent AI local și privat pentru avocați",
-    "date": "2026-09-19",
-    "slug": "asistent-ai-local-privat-pentru-avocati",
-    "description": "Ghid complet de rulare a modelelor AI locale în cabinet: confidențialitate absolută, sinteză de dosare offline și protecția secretului profesional.",
-    "read_time": 14,
-    "categories": [
-      "legaltech",
-      "inteligenta-artificiala",
-      "securitate"
-    ],
-    "tags": [
-      "ai local",
-      "avocați",
-      "securitate",
-      "secret profesional",
-      "legaltech",
-      "confidențialitate"
-    ],
-    "cluster": "ai-juridic",
-    "url": "asistent-ai-local-privat-pentru-avocati/"
   },
   {
     "title": "Semnătura electronică calificată pentru avocați",
