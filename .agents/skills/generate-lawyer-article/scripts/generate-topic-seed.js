@@ -151,6 +151,70 @@ const candidateTopics = [
     categories: ["digitalizare", "automatizări", "legaltech"],
     tags: ["dosar electronic", "avocați", "ecris", "automatizări", "portal just"],
     keywords: ["dosar electronic", "ecris", "portal just", "alerte termene", "monitorizare sedinte"]
+  },
+  {
+    title: "Dictare vocală și transcriere AI pentru avocați",
+    slug: "dictare-vocala-ai-pentru-avocati",
+    description: "Ghid de dictare vocală și transcriere AI securizată pentru avocați: Whisper local, redactare de concluzii scrise și transformarea notelor de ședință.",
+    categories: ["legaltech", "inteligenta-artificiala", "productivitate"],
+    tags: ["dictare vocala", "whisper", "avocați", "transcriere", "productivitate"],
+    keywords: ["dictare vocala", "whisper", "transcriere sedinta", "concluzii scrise", "speech to text"]
+  },
+  {
+    title: "Anonimizarea automată a documentelor și dosarelor",
+    slug: "anonimizare-automata-documente-dosare-avocati",
+    description: "Ghid practic de anonimizare automată a dosarelor și hotărârilor: conformitate GDPR, eliminarea datelor cu caracter personal și publicarea pe site.",
+    categories: ["legaltech", "securitate", "digitalizare"],
+    tags: ["anonimizare", "gdpr", "avocați", "securitate", "dosare"],
+    keywords: ["anonimizare documente", "protectia datelor", "gdpr avocati", "eliminare date personale", "hotarari judecatoresti"]
+  },
+  {
+    title: "Backup Zero-Knowledge în cloud pentru cabinete",
+    slug: "backup-zero-knowledge-cloud-pentru-avocati",
+    description: "Cum configurezi backup-uri securizate Zero-Knowledge pentru arhiva cabinetului: criptare client-side, restaurare rapidă și secret profesional.",
+    categories: ["securitate", "digitalizare", "management"],
+    tags: ["backup", "zero knowledge", "avocați", "securitate", "cloud"],
+    keywords: ["backup zero knowledge", "criptare end to end", "siguranta date cabinet", "restaurare dosare"]
+  },
+  {
+    title: "Scanare mobilă profesională la instanță pentru avocați",
+    slug: "scanare-mobila-documente-instanta-avocati",
+    description: "Fluxuri mobile de scanare rapidă la arhiva instanței: corecție de perspectivă, OCR instant, îmbinare PDF-uri și indexare automată în dosar.",
+    categories: ["digitalizare", "productivitate", "management"],
+    tags: ["scanare mobila", "instanta", "avocați", "pdf", "productivitate"],
+    keywords: ["scanare mobila", "arhiva instanta", "dosar instanta", "corectie perspectiva", "ocr mobil"]
+  },
+  {
+    title: "Verificarea conflictelor de interese în format digital",
+    slug: "verificarea-conflictelor-de-interese-digital-avocati",
+    description: "Cum automatizezi verificarea conflictelor de interese în cabinet: baze de date interne, matrice de compatibilitate și conformitate cu statutul profesiei.",
+    categories: ["management", "digitalizare", "legaltech"],
+    tags: ["conflicte de interese", "management cabinet", "avocați", "deontologie", "digitalizare"],
+    keywords: ["conflict de interese", "verificare automata", "deontologie avocat", "baza date parti"]
+  },
+  {
+    title: "Plăți online și link-uri de onorarii pentru avocați",
+    slug: "plati-online-onorarii-avocati",
+    description: "Ghid practic de încasare a onorariilor online prin link-uri de plată: integrare procesatori autorizați, transparență financiară și contracte de asistență.",
+    categories: ["digitalizare", "management", "automatizări"],
+    tags: ["plati online", "onorarii", "avocați", "netopia", "management"],
+    keywords: ["plati online avocati", "link plata onorariu", "procesator plati", "contract asistenta"]
+  },
+  {
+    title: "Ghid practic GDPR pentru website-ul de avocat",
+    slug: "ghid-gdpr-website-cabinet-avocatura",
+    description: "Conformitatea GDPR a website-ului de avocat: politica de confidențialitate, formulare de contact securizate, cookie-uri și registrul de prelucrare.",
+    categories: ["securitate", "digitalizare", "management"],
+    tags: ["gdpr", "website avocat", "confidențialitate", "avocați", "securitate"],
+    keywords: ["gdpr website", "politica confidentialitate", "formulare sigure", "registru prelucrare"]
+  },
+  {
+    title: "Monitorizarea dosarelor pe portalul instanțelor cu alerte",
+    slug: "monitorizare-alerte-portal-just-pentru-avocati",
+    description: "Cum configurezi alerte automate pentru termene, citații și soluții din portal.just.ro: integrare în calendar și prevenirea decăderilor procedurale.",
+    categories: ["automatizări", "digitalizare", "legaltech"],
+    tags: ["portal just", "alerte termene", "avocați", "automatizări", "dosare"],
+    keywords: ["alerte termene", "portaljust", "monitorizare sedinte", "calendar termene", "decadere"]
   }
 ];
 
