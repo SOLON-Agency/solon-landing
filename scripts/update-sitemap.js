@@ -15,6 +15,8 @@ const SITEMAP_EXCLUDED_PATHS = new Set([
   "/404/",
   "/500/",
   "/403/",
+  "/programare",
+  "/programare/",
 ]);
 
 const INDEXNOW_KEY_PATH = /^\/[0-9a-f]{32}\.txt$/;
