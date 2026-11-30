@@ -54,13 +54,15 @@ Apoi, filtrele de procesare binară transformă fundalul gălbui sau gri al hâr
 Piața aplicațiilor de scanare mobilă oferă zeci de soluții, însă practica judiciară reclamă cerințe specifice: viteză mare de captură în serie, procesare offline pentru confidențialitate și suport impecabil pentru caracterele limbii române.
 
 <div class="table-wrap">
-| Aplicație Mobilă | Mod Captură Continuă | Procesare Offline / Confidențialitate | Suport Diacritice Română | Export &amp; Indexare |
+
+| Aplicație Mobilă | Mod Captură Continuă | Procesare Offline / Confidențialitate | Suport Diacritice Română | Export & Indexare |
 |:--- |:--- |:--- |:--- |:--- |
 | **vFlat Scan** | Excelent (detectare automată la întoarcerea paginii) | Procesare locală excelentă pe dispozitiv | Foarte bun (OCR integrat pe telefon) | PDF compact, eliminare automată degete |
 | **Adobe Scan** | Bun (declanșare automată a marginilor) | Necesită cont Adobe Cloud pentru OCR avansat | Excelent | PDF căutabil, integrare directă Document Cloud |
 | **Microsoft Lens** | Foarte bun (integrare directă Office 365) | Procesare sigură prin cont de organizație M365 | Bun | Export PDF, Word, OneDrive for Business |
 | **Apple Notes Scanner** | Rapid (integrat nativ pe iOS) | 100% offline pe procesorul dispozitivului | Bun (procesare de sistem) | PDF în Files, fără opțiuni avansate de binarizare |
 | **SwiftScan** | Excelent (filtre de contrast superioare) | Opțiune de rulare exclusiv locală | Foarte bun | Conectori WebDAV, Google Drive, Nextcloud privat |
+
 </div>
 
 Pentru volum mare de lucru în arhivă, **vFlat Scan** se remarcă prin două funcții revoluționare: detectează automat momentul când întorci pagina și declanșează fotografia fără să atingi ecranul, eliminând în același timp amprenta degetelor care țin pagina deschisă la cotor.

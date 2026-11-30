@@ -51,11 +51,13 @@ Modelele lingvistice moderne solicită o lățime de bandă considerabilă a mem
 Cea mai eficientă alegere pe piața actuală este reprezentată de arhitectura Apple Silicon datorită memoriei unificate (*Unified Memory Architecture - UMA*), unde procesorul central și nucleele grafice partajează același pool rapid de memorie de mare viteză. Dacă preferi mediul Windows sau Linux, o placă grafică dedicată NVIDIA din seria RTX cu minim 16 GB VRAM reprezintă standardul recomandat.
 
 <div class="table-wrap">
-| Configurație | Procesor &amp; Grafică | Memorie RAM / VRAM | Modele Recomandate | Viteză Medie de Generare |
+
+| Configurație | Procesor & Grafică | Memorie RAM / VRAM | Modele Recomandate | Viteză Medie de Generare |
 |:--- |:--- |:--- |:--- |:--- |
 | **Bază (Mobilitate)** | Apple M2/M3/M4 sau Intel Core i7 + RTX 4060 | 16 GB Unificată / 8 GB VRAM | Llama 3.1 8B (Q4), Mistral 7B | 20–30 tokens/secundă |
 | **Profesional (Recomandat)** | Apple M2/M3/M4 Pro sau Ryzen 7 + RTX 4070 Ti Super | 36 GB – 48 GB Unificată / 16 GB VRAM | Llama 3.1 8B (Q8), Mistral Nemo 12B, Qwen 2.5 14B | 25–40 tokens/secundă |
 | **Avansat (Cabinet Multi-Utilizator)** | Apple M2/M3/M4 Max sau PC dedicat cu RTX 4090 | 64 GB – 128 GB Unificată / 24 GB VRAM | Qwen 2.5 32B (Q4), Llama 3.3 70B (Q4_K_M) | 15–28 tokens/secundă |
+
 </div>
 
 Pentru un cabinet individual sau o societate civilă de avocați, configurarea unei stații Mac Studio sau Mac mini cu 64 GB memorie unificată oferă raportul optim între consumul redus de energie, funcționarea silențioasă în birou și poate încărca modele mari de 32-70 de miliarde de parametri cuantizați.
