@@ -54,7 +54,7 @@ Apoi, filtrele de procesare binară transformă fundalul gălbui sau gri al hâr
 Piața aplicațiilor de scanare mobilă oferă zeci de soluții, însă practica judiciară reclamă cerințe specifice: viteză mare de captură în serie, procesare offline pentru confidențialitate și suport impecabil pentru caracterele limbii române.
 
 <div class="table-wrap">
-| Aplicație Mobilă | Mod Captură Continuă | Procesare Offline / Confidențialitate | Suport Diacritice Română | Export & Indexare |
+| Aplicație Mobilă | Mod Captură Continuă | Procesare Offline / Confidențialitate | Suport Diacritice Română | Export &amp; Indexare |
 |:--- |:--- |:--- |:--- |:--- |
 | **vFlat Scan** | Excelent (detectare automată la întoarcerea paginii) | Procesare locală excelentă pe dispozitiv | Foarte bun (OCR integrat pe telefon) | PDF compact, eliminare automată degete |
 | **Adobe Scan** | Bun (declanșare automată a marginilor) | Necesită cont Adobe Cloud pentru OCR avansat | Excelent | PDF căutabil, integrare directă Document Cloud |
