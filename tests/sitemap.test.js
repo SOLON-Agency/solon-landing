@@ -16,11 +16,19 @@ const ROOT = path.join(__dirname, "..");
 const {
   stripIndexNowKeyUrls,
   isIndexNowKeyLoc,
+  isExcludedFromSitemap,
   normalizePageHtml,
   contentChangeDay,
   repoPathForLoc,
+  updateSitemap,
 } = require(path.join(ROOT, "scripts/update-sitemap.js"));
+const indexnow = require(path.join(ROOT, "scripts/indexnow.js"));
 const BASE_URL = "https://solon.agency";
+const LLMS = path.join(ROOT, "llms.txt");
+const PROGRAMARE_LOCS = new Set([
+  `${BASE_URL}/programare`,
+  `${BASE_URL}/programare/`,
+]);
 const SITEMAP = path.join(ROOT, "sitemap.xml");
 const POSTS = path.join(ROOT, "blog/posts.json");
 const SCRIPT = path.join(ROOT, "scripts/update-sitemap.js");
@@ -512,8 +520,42 @@ test("programare alias matches the booking page and stays out of the sitemap", (
   assert.ok(canonicalMatch, "alias must have a canonical link");
   assert.equal(canonicalMatch[1].trim(), `${BASE_URL}/programare-consultanta-gratuita/`);
 
-  assert.equal(sitemap.includes(`${BASE_URL}/programare<`), false);
-  assert.equal(sitemap.includes(`${BASE_URL}/programare/`), false);
-  assert.equal(sitemap.includes(`${BASE_URL}/programare"`), false);
+  const sitemapLocs = [...parseEntries(sitemap).keys()];
+  for (const loc of PROGRAMARE_LOCS) {
+    assert.equal(sitemapLocs.includes(loc), false, `committed sitemap must not list ${loc}`);
+    assert.equal(isExcludedFromSitemap(loc), true, `update-sitemap must exclude ${loc}`);
+  }
   assert.ok(sitemap.includes("<loc>https://solon.agency/programare-consultanta-gratuita/</loc>"));
+
+  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), "solon-sitemap-programare-"));
+  const tmpSitemap = path.join(tmpDir, "sitemap.xml");
+  const tmpPosts = path.join(tmpDir, "posts.json");
+  try {
+    fs.copyFileSync(SITEMAP, tmpSitemap);
+    fs.copyFileSync(POSTS, tmpPosts);
+    const updated = updateSitemap({
+      sitemapPath: tmpSitemap,
+      postsJsonPath: tmpPosts,
+      today: "2026-11-29",
+    });
+    const updatedLocs = [...parseEntries(updated).keys()];
+    for (const loc of PROGRAMARE_LOCS) {
+      assert.equal(updatedLocs.includes(loc), false, `updateSitemap output must not list ${loc}`);
+    }
+  } finally {
+    fs.rmSync(tmpDir, { recursive: true, force: true });
+  }
+
+  const indexNowAllLocs = [...indexnow.parseSitemapEntries(sitemap).keys()];
+  for (const loc of PROGRAMARE_LOCS) {
+    assert.equal(indexNowAllLocs.includes(loc), false, `IndexNow --all must not include ${loc}`);
+  }
+
+  const llms = fs.readFileSync(LLMS, "utf8");
+  const llmsUrls = [
+    ...llms.matchAll(/\[[^\]]*\]\((https:\/\/[^)]+)\)/g),
+  ].map((match) => match[1].trim());
+  for (const loc of PROGRAMARE_LOCS) {
+    assert.equal(llmsUrls.includes(loc), false, `llms.txt must not link ${loc}`);
+  }
 });
