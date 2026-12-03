@@ -388,11 +388,34 @@ const applyPostJsonLd = (htmlContent, frontmatter, pageUrl) => {
   };
 };
 
+/**
+ * BreadcrumbList for a visible trail. The last item is the current page.
+ * @param {{ name: string, url: string }[]} items
+ * @returns {object}
+ */
+const breadcrumbListDocument = (items) => {
+  const list = Array.isArray(items) ? items : [];
+  const current = list.length ? String(list[list.length - 1].url || "") : "";
+  const id = current ? `${current.replace(/\/$/, "")}/#breadcrumb` : undefined;
+  return {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    ...(id ? { "@id": id } : {}),
+    itemListElement: list.map((item, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      name: item.name,
+      item: item.url,
+    })),
+  };
+};
+
 module.exports = {
   DEFAULT_ARTICLE_IMAGE,
   termAnchor,
   calendarDay,
   buildJsonLdTag,
+  breadcrumbListDocument,
   defaultArticleDocument,
   applyPostJsonLd,
 };

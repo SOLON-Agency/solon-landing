@@ -41,6 +41,16 @@
         <priority>0.80</priority>
     </url>
     <url>
+        <loc>https://solon.agency/telefon/</loc>
+        <lastmod>2026-12-03</lastmod>
+        <priority>0.80</priority>
+    </url>
+    <url>
+        <loc>https://solon.agency/newsletter.html</loc>
+        <lastmod>2026-12-03</lastmod>
+        <priority>0.50</priority>
+    </url>
+    <url>
         <loc>https://solon.agency/terms/</loc>
         <lastmod>2024-10-10T09:09:30+00:00</lastmod>
         <priority>0.20</priority>

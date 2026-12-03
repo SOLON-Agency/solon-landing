@@ -158,7 +158,9 @@ const repoPathForLoc = (loc) => {
   if (!pathname || pathname.includes("..")) return "";
   const trimmed = pathname.replace(/\/$/, "");
   if (trimmed === "") return "index.html";
-  return `${trimmed.slice(1)}/index.html`;
+  const relative = trimmed.slice(1);
+  if (relative.endsWith(".html")) return relative;
+  return `${relative}/index.html`;
 };
 
 /**
