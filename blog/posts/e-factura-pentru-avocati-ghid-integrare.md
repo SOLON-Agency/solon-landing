@@ -294,7 +294,7 @@ Pentru a menține cabinetul ferit de riscuri fiscale și erori procedurale, parc
 | **3. Termen de transmitere** | Asigurarea că nicio factură nu depășește limita legală de 5 zile | Avocat coordonator | Săptămânal |
 | **4. Validare recipise** | Verificarea existenței recipiselor cu starea `ok` pentru toate trimiterile | Departamentul contabilitate | Săptămânal |
 | **5. Filtru secret profesional** | Verificarea descrierilor facturate pentru a nu conține date confidențiale | Avocat de caz | La fiecare emitere |
-| **6. Deconturi justificate** | Ataşarea documentelor de timbru judiciar la dosarele cu cheltuieli decontate | Avocat / Stagiar | La fiecare decont |
+| **6. Deconturi justificate** | Atașarea documentelor de timbru judiciar la dosarele cu cheltuieli decontate | Avocat / Stagiar | La fiecare decont |
 | **7. Arhivare criptată** | Sincronizarea arhivelor ZIP semnate în spațiul securizat de backup | Responsabil IT | Zilnic automat |
 
 Parcurgerea sistematică a acestor pași garantează că activitatea cabinetului respectă cele mai exigente standarde de conformitate, eliminând stresul controalelor inopinate.

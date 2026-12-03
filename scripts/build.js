@@ -4,7 +4,7 @@ const fs = require('fs');
 const path = require('path');
 const yaml = require('js-yaml');
 const { stampHtml } = require('./stamp-asset-refs');
-const { applyPostJsonLd, calendarDay } = require('./json-ld');
+const { applyPostJsonLd, breadcrumbListDocument, buildJsonLdTag, calendarDay } = require('./json-ld');
 
 /**
  * Substitute a {{token}} without expanding $&, $1, or other replacement patterns.
@@ -15,6 +15,22 @@ const { applyPostJsonLd, calendarDay } = require('./json-ld');
  */
 const replaceToken = (template, token, value) =>
   template.replace(new RegExp(`\\{\\{${token}\\}\\}`, "g"), () => String(value));
+
+/**
+ * Visible blog trail: Acasă, Blog LegalTech, and the article when there is one.
+ * @param {string} articleName Article H1. Empty on the blog index.
+ * @param {string} articleUrl Canonical article URL. Empty on the blog index.
+ * @returns {string} A JSON-LD script, or an empty string.
+ */
+const blogBreadcrumbTag = (articleName, articleUrl) => {
+  const items = [
+    { name: "Acasă", url: "https://solon.agency/" },
+    { name: "Blog LegalTech", url: "https://solon.agency/blog/" },
+  ];
+  if (articleName && articleUrl) items.push({ name: articleName, url: articleUrl });
+  const tag = buildJsonLdTag(breadcrumbListDocument(items), articleUrl || "https://solon.agency/blog/");
+  return tag ? `\n  ${tag}\n` : "";
+};
 
 const DOCUMENT_TITLE_SUFFIX = " | SOLON Blog";
 const DOCUMENT_TITLE_LIMIT = 70;
@@ -206,6 +222,7 @@ const generatePostHTML = (post, posts, marked) => {
   page = replaceToken(page, 'og_type', 'article');
   page = replaceToken(page, 'article_meta', articleMetaTags(frontmatter));
   page = replaceToken(page, 'json_ld', headJsonLd);
+  page = replaceToken(page, 'breadcrumb_ld', blogBreadcrumbTag(String(frontmatter.title || "").trim(), pageUrl));
   page = replaceToken(page, 'body', postHtml);
   page = replaceToken(page, 'scripts', '<script src="../../assets/js/blog-sidebar.js"></script>\n  <script src="../../assets/js/forms.min.js"></script>');
   return page;
@@ -296,6 +313,7 @@ ${tagsBlock}
   page = replaceToken(page, 'og_type', 'website');
   page = replaceToken(page, 'article_meta', '');
   page = replaceToken(page, 'json_ld', '');
+  page = replaceToken(page, 'breadcrumb_ld', blogBreadcrumbTag("", ""));
   page = replaceToken(page, 'body', listBody);
   page = replaceToken(page, 'scripts', '<script src="../assets/js/blog-search.js"></script>\n  <script src="../assets/js/forms.min.js"></script>');
   return page;

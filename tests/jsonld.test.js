@@ -23,6 +23,23 @@ function extractJsonLd(html) {
   return matches;
 }
 
+/**
+ * Organization node, including one nested in an @graph.
+ * @param {object[]} blocks
+ * @returns {object|undefined}
+ */
+function findOrganization(blocks) {
+  const nodes = [];
+  for (const block of blocks) {
+    if (Array.isArray(block["@graph"])) nodes.push(...block["@graph"]);
+    else nodes.push(block);
+  }
+  return nodes.find((node) => {
+    const type = node && node["@type"];
+    return type === "Organization" || (Array.isArray(type) && type.includes("Organization"));
+  });
+}
+
 test("homepage Organization JSON-LD is valid and complete", () => {
   const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
   const blocks = extractJsonLd(html);
@@ -36,10 +53,7 @@ test("homepage Organization JSON-LD is valid and complete", () => {
     }
   });
 
-  const org = parsed.find((b) => {
-    const type = b["@type"];
-    return type === "Organization" || (Array.isArray(type) && type.includes("Organization"));
-  });
+  const org = findOrganization(parsed);
   assert.ok(org, "no Organization JSON-LD block found in index.html");
 
   assert.equal(
@@ -57,10 +71,7 @@ test("JSON-LD legalName and taxID match /terms/", () => {
   const termsHtml = fs.readFileSync(path.join(root, "terms", "index.html"), "utf8");
 
   const blocks = extractJsonLd(indexHtml).map((b) => JSON.parse(b));
-  const org = blocks.find((b) => {
-    const type = b["@type"];
-    return type === "Organization" || (Array.isArray(type) && type.includes("Organization"));
-  });
+  const org = findOrganization(blocks);
   assert.ok(org, "Organization JSON-LD not found");
 
   const { legalName, taxID } = org;
