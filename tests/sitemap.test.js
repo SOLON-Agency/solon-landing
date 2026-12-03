@@ -77,7 +77,8 @@ const locToFile = (loc) => {
   if (!loc.startsWith(BASE_URL)) return null;
   const pathname = loc.slice(BASE_URL.length).replace(/\/$/, "");
   if (pathname === "") return path.join(ROOT, "index.html");
-  return path.join(ROOT, pathname, "index.html");
+  if (pathname.endsWith(".html")) return path.join(ROOT, pathname.slice(1));
+  return path.join(ROOT, pathname.slice(1), "index.html");
 };
 
 /**
@@ -326,6 +327,7 @@ test("normalizePageHtml ignores cache-bust tokens and generated blog sidebars", 
   assert.doesNotMatch(normalizePageHtml(left), /blog-recent-articles|Old|Articole/);
   assert.equal(repoPathForLoc(`${BASE_URL}/`), "index.html");
   assert.equal(repoPathForLoc(`${BASE_URL}/cookies/`), "cookies/index.html");
+  assert.equal(repoPathForLoc(`${BASE_URL}/newsletter.html`), "newsletter.html");
   assert.equal(repoPathForLoc("https://example.com/cookies/"), "");
   assert.equal(repoPathForLoc(`${BASE_URL}/../../etc/passwd`), "");
 });
