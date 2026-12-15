@@ -434,14 +434,17 @@ test("resolvePricingData falls back to snapshot when live data is partial", asyn
   assert.strictEqual(render(html, model(resolved.data)), html);
 });
 
-/** Servicii cells exactly as in sheet "SOLON API" tab Abonamente on 15.12.2026 (George's plan changes). */
+/** Servicii cells for the 15.12.2026 plans.
+ * Gold and Platinum store the corrected "Google Business management" spelling.
+ * roInclusion still maps the sheet typo "Google Busines management" to the same Romanian line.
+ */
 const SHEET_SERVICII_20261215 = {
   Bronze: "- one-page website implementation;\n- 1 website update;\n- 1 social media post / month;",
   Silver:
     "- two-page website implementation;\n- 2 website updates;\n- Social Media management;\n- sync up to 2 social media profiles;\n- 2 social media posts;",
-  Gold: "- website implementation;\n- 3 website updates;\n- Google Busines management;\n- Social Media management;\n- sync up to 3 social media profiles;\n- 3 social media posts;",
+  Gold: "- website implementation;\n- 3 website updates;\n- Google Business management;\n- Social Media management;\n- sync up to 3 social media profiles;\n- 3 social media posts;",
   Platinum:
-    "- custom digital platform implementation;\n- 6 platform updates;\n- Google Busines management;\n- Social Media management;\n- sync up to 6 social media profiles;\n- 10 social media posts;\n- 1 technical consulting session;",
+    "- custom digital platform implementation;\n- 6 platform updates;\n- Google Business management;\n- Social Media management;\n- sync up to 6 social media profiles;\n- 10 social media posts;\n- 1 technical consulting session;",
 };
 
 test("15.12.2026 sheet phrases map to the Romanian George asked for", () => {
@@ -449,15 +452,17 @@ test("15.12.2026 sheet phrases map to the Romanian George asked for", () => {
     ["- one-page website implementation;", "Implementare one-page website"],
     ["- two-page website implementation;", "Implementare two-page website"],
     ["- custom digital platform implementation;", "Implementare platformă digitală personalizată"],
-    ["- 6 platform updates;", "6 modificări platformă"],
+    ["- 6 platform updates;", "6 modificări pe platformă"],
     ["- unlimited platform updates;", "Modificări nelimitate pe platformă"],
     ["- unlimited platform update / month;", "Modificări nelimitate pe platformă"],
-    ["- 10 platform updates;", "10 modificări platformă"],
-    ["- 1 platform update;", "1 modificare platformă"],
+    ["- 10 platform updates;", "10 modificări pe platformă"],
+    ["- 1 platform update;", "1 modificare pe platformă"],
     ["- 10 social media posts;", "10 postări social media"],
     ["- 3 website updates;", "3 modificări pe website"],
     ["- 3 social media posts;", "3 postări social media"],
     ["- sync up to 2 social media profiles;", "Sincronizare până la 2 profile social media"],
+    ["- Google Busines management;", "Management Google Business Profile"],
+    ["- Google Business management;", "Management Google Business Profile"],
   ];
   for (const [raw, expected] of cases) assert.strictEqual(roInclusion(raw), expected, raw);
 });
@@ -507,13 +512,15 @@ test("committed snapshot matches the 15.12.2026 sheet and renders the new plan b
   ]);
   assert.deepStrictEqual(bulletsOf("platinum"), [
     "Implementare platformă digitală personalizată",
-    "6 modificări platformă",
+    "6 modificări pe platformă",
     "Management Google Business Profile",
     "Management social media",
     "Sincronizare până la 6 profile social media",
     "10 postări social media",
     "1 sesiune de consultanță tehnică",
   ]);
+  assert.ok(bulletsOf("platinum").includes("6 modificări pe platformă"));
+  assert.ok(!bulletsOf("platinum").includes("6 modificări platformă"));
   assert.ok(!/nelimitat/iu.test(block), "no pricing bullet says unlimited any more");
   const faq = out.match(/<!-- PRICING-FAQ:START[\s\S]*?<!-- PRICING-FAQ:END -->/u)[0];
   assert.ok(!/nelimitat/iu.test(faq), "FAQ must not promise unlimited changes or posts");
@@ -527,7 +534,7 @@ test("committed snapshot matches the 15.12.2026 sheet and renders the new plan b
       "1 modificare pe website",
       "2 modificări pe website",
       "3 modificări pe website",
-      "6 modificări platformă",
+      "6 modificări pe platformă",
     ],
   );
   assert.ok(!/\d+\s*lei|suplimentar/iu.test(faq), "FAQ must not add a price for extra changes");
