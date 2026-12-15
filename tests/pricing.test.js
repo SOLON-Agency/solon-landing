@@ -435,17 +435,17 @@ test("resolvePricingData falls back to snapshot when live data is partial", asyn
 });
 
 /** Servicii cells committed in data/abonamente.snapshot.json.
- * Gold and Platinum keep the sheet spelling "Google Busines management".
- * roInclusion maps that typo and "Google Business management" to the same Romanian line.
+ * Gold and Platinum store the corrected sheet spelling "Google Business management".
+ * roInclusion still maps the typo "Google Busines management" to the same Romanian line.
  * Platinum posts are "6 social media posts" (sheet, 15.12.2026).
  */
 const SHEET_SERVICII_20261215 = {
   Bronze: "- one-page website implementation;\n- 1 website update;\n- 1 social media post / month;",
   Silver:
     "- two-page website implementation;\n- 2 website updates;\n- Social Media management;\n- sync up to 2 social media profiles;\n- 2 social media posts;",
-  Gold: "- website implementation;\n- 3 website updates;\n- Google Busines management;\n- Social Media management;\n- sync up to 3 social media profiles;\n- 3 social media posts;",
+  Gold: "- website implementation;\n- 3 website updates;\n- Google Business management;\n- Social Media management;\n- sync up to 3 social media profiles;\n- 3 social media posts;",
   Platinum:
-    "- custom digital platform implementation;\n- 6 platform updates;\n- Google Busines management;\n- Social Media management;\n- sync up to 6 social media profiles;\n- 6 social media posts;\n- 1 technical consulting session;",
+    "- custom digital platform implementation;\n- 6 platform updates;\n- Google Business management;\n- Social Media management;\n- sync up to 6 social media profiles;\n- 6 social media posts;\n- 1 technical consulting session;",
 };
 
 test("15.12.2026 sheet phrases map to the Romanian George asked for", () => {
