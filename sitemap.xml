@@ -67,7 +67,7 @@
     </url>
     <url>
         <loc>https://solon.agency/blog/</loc>
-        <lastmod>2026-11-29</lastmod>
+        <lastmod>2026-12-15</lastmod>
         <priority>0.90</priority>
     </url>
     <url>
@@ -433,6 +433,11 @@
     <url>
         <loc>https://solon.agency/blog/scanare-mobila-documente-instanta-avocati/</loc>
         <lastmod>2026-11-29</lastmod>
+        <priority>0.50</priority>
+    </url>
+    <url>
+        <loc>https://solon.agency/blog/program-de-sarbatori-cabinet-avocat/</loc>
+        <lastmod>2026-12-15</lastmod>
         <priority>0.50</priority>
     </url>
 </urlset>
