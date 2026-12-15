@@ -109,6 +109,11 @@
     const rules = [
       // Current sheet wording (George, 31.10.2026): no "/ lună" in any bullet; the card label already says the period.
       [/^website implementation$/iu, () => "Implementare website"],
+      // Sheet wording from 15.12.2026 (George): plan-specific implementation and Platinum limits.
+      [/^one-page website implementation$/iu, () => "Implementare one-page website"],
+      [/^two-page website implementation$/iu, () => "Implementare two-page website"],
+      [/^custom digital platform implementation$/iu, () => "Implementare platformă digitală personalizată"],
+      [/^(\d+)\s+platform updates?(?:\s*\/\s*month)?$/iu, (_match, count) => plural(count, "modificare platformă", "modificări platformă")],
       [/^(\d+)\s+website updates?(?:\s*\/\s*month)?$/iu, (_match, count) => plural(count, "modificare pe website", "modificări pe website")],
       [/^unlimited website updates?(?:\s*\/\s*month)?$/iu, () => "Modificări nelimitate pe website"],
       [/^(\d+)\s+social media posts?(?:\s*\/\s*month)?$/iu, (_match, count) => plural(count, "postare social media", "postări social media")],
@@ -418,7 +423,11 @@ ${cards}
     const list = names.length > 1 ? `${names.slice(0, -1).join(", ")} și ${names[names.length - 1]}` : names[0];
     /** @param {string[]} items */
     const join = (items) => (items.length > 1 ? `${items.slice(0, -1).join(", ")} și ${items[items.length - 1]}` : items[0]);
-    const isUnlimited = (plan) => plan.inclusions.includes("Modificări nelimitate pe website");
+    // A plan has unlimited modifications when one of its rendered bullets starts with
+    // "Modificări nelimitate" (website or platform wording). Since 15.12.2026 no public plan is
+    // unlimited (Platinum: "10 modificări platformă", "10 postări social media"), so the FAQ uses the
+    // all-limited wording and drops the Platinum unlimited sentence.
+    const isUnlimited = (plan) => plan.inclusions.some((line) => /^Modificări nelimitate\b/iu.test(line));
     const unlimited = plans.filter(isUnlimited).map((plan) => `<b>${esc(plan.name)}</b>`);
     const limited = plans.filter((plan) => !isUnlimited(plan)).map((plan) => `<b>${esc(plan.name)}</b>`);
     const updatesSentence =

@@ -427,3 +427,85 @@ test("resolvePricingData falls back to snapshot when live data is partial", asyn
   assert.ok(!resolved.errorMessage.includes("http"));
   assert.strictEqual(render(html, model(resolved.data)), html);
 });
+
+/** Servicii cells exactly as in sheet "SOLON API" tab Abonamente on 15.12.2026 (George's plan changes). */
+const SHEET_SERVICII_20261215 = {
+  Bronze: "- one-page website implementation;\n- 1 website update;\n- 1 social media post / month;",
+  Silver:
+    "- two-page website implementation;\n- 2 website updates;\n- Social Media management;\n- sync up to 2 social media profiles;\n- 2 social media posts;",
+  Gold: "- website implementation;\n- 5 website updates;\n- Google Busines management;\n- Social Media management;\n- sync up to 3 social media profiles;\n- 3 social media posts;",
+  Platinum:
+    "- custom digital platform implementation;\n- 10 platform updates;\n- Google Busines management;\n- Social Media management;\n- sync up to 6 social media profiles;\n- 10 social media posts;\n- 1 technical consulting session;",
+};
+
+test("15.12.2026 sheet phrases map to the Romanian George asked for", () => {
+  const cases = [
+    ["- one-page website implementation;", "Implementare one-page website"],
+    ["- two-page website implementation;", "Implementare two-page website"],
+    ["- custom digital platform implementation;", "Implementare platformă digitală personalizată"],
+    ["- 10 platform updates;", "10 modificări platformă"],
+    ["- 1 platform update;", "1 modificare platformă"],
+    ["- 10 social media posts;", "10 postări social media"],
+    ["- 3 social media posts;", "3 postări social media"],
+    ["- sync up to 2 social media profiles;", "Sincronizare până la 2 profile social media"],
+  ];
+  for (const [raw, expected] of cases) assert.strictEqual(roInclusion(raw), expected, raw);
+});
+
+test("committed snapshot matches the 15.12.2026 sheet and renders the new plan bullets", () => {
+  for (const row of snapshot.Abonamente) {
+    if (SHEET_SERVICII_20261215[row["Nume abonament"]]) {
+      assert.strictEqual(row.Servicii, SHEET_SERVICII_20261215[row["Nume abonament"]], row["Nume abonament"]);
+    }
+  }
+  const warnings = [];
+  const originalWarn = console.warn;
+  console.warn = (message) => warnings.push(String(message));
+  let out;
+  try {
+    out = render(html, model(validate(snapshot)));
+  } finally {
+    console.warn = originalWarn;
+  }
+  assert.deepStrictEqual(warnings.filter((w) => /no Romanian mapping/u.test(w)), []);
+  const block = out.match(/<!-- PRICING:START[\s\S]*?<!-- PRICING:END -->/u)[0];
+  /** @param {string} slug */
+  const bulletsOf = (slug) => {
+    const card = block.slice(block.indexOf("featured " + slug + " "));
+    const list = card.match(/<ul>[\s\S]*?<\/ul>/u)[0];
+    return [...list.matchAll(/<li><i class="bi bi-check"><\/i> ([^<]*)<\/li>/gu)].map((m) => m[1]);
+  };
+  assert.deepStrictEqual(bulletsOf("bronze"), [
+    "Implementare one-page website",
+    "1 modificare pe website",
+    "1 postare social media",
+  ]);
+  assert.deepStrictEqual(bulletsOf("silver"), [
+    "Implementare two-page website",
+    "2 modificări pe website",
+    "Management social media",
+    "Sincronizare până la 2 profile social media",
+    "2 postări social media",
+  ]);
+  assert.deepStrictEqual(bulletsOf("gold"), [
+    "Implementare website",
+    "5 modificări pe website",
+    "Management Google Business Profile",
+    "Management social media",
+    "Sincronizare până la 3 profile social media",
+    "3 postări social media",
+  ]);
+  assert.deepStrictEqual(bulletsOf("platinum"), [
+    "Implementare platformă digitală personalizată",
+    "10 modificări platformă",
+    "Management Google Business Profile",
+    "Management social media",
+    "Sincronizare până la 6 profile social media",
+    "10 postări social media",
+    "1 sesiune de consultanță tehnică",
+  ]);
+  assert.ok(!/nelimitat/iu.test(block), "no pricing bullet says unlimited any more");
+  const faq = out.match(/<!-- PRICING-FAQ:START[\s\S]*?<!-- PRICING-FAQ:END -->/u)[0];
+  assert.ok(!/nelimitat/iu.test(faq), "FAQ must not promise unlimited changes or posts");
+  assert.match(faq, /Fiecare abonament include un număr fix de modificări pe website în fiecare lună\./u);
+});
