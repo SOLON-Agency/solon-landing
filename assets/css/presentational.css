@@ -11,8 +11,9 @@
   padding-top: 5rem;
 }
 
+/* Palette PNG keeps the tRNS alpha channel. The WebP next to it is opaque. */
 .why-us-photo {
-  background-image: url("../img/why-us.webp");
+  background-image: url("../img/why-us.png");
 }
 
 .buy-btn-min {

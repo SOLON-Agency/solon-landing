@@ -378,7 +378,7 @@
       .map((plan, index) => {
         /** @param {"monthly" | "annual"} period */
         const renderBuyButton = (period) => {
-          const label = `Alege ${plan.name} ${period === "monthly" ? "lunar" : "anual"}`;
+          const label = `${plan.name} ${period === "monthly" ? "lunar" : "anual"}`;
           if (!plan.links[period]) return `<!-- PAYMENT-LINK ${plan.slug}/${period}: no NETOPIA link in sheet yet -->`;
           return `<a href="${esc(plan.links[period])}" target="_blank" rel="noopener" class="buy-btn" data-plan="${esc(plan.slug)}" data-billing="${period}">${esc(label)}</a>`;
         };
