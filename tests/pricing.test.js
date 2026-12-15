@@ -246,7 +246,9 @@ const SHEET_SERVICII_20261031 = {
 };
 
 const PLATINUM_UNLIMITED_FAQ_SENTENCE =
-  "La abonamentul Platinum nu există o limită lunară a numărului de modificări pe website sau a numărului de postări social media. Lucrările care nu se încadrează în definiția unei modificări, de exemplu pagini noi, redesign sau funcționalități noi, nu sunt incluse în abonament și îți facem pentru ele o ofertă separată înainte să începem lucrul.";
+  "La abonamentul Platinum nu există o limită lunară a numărului de modificări pe website sau a numărului de postări social media.";
+const OUT_OF_SCOPE_MODIFICATION_FAQ_SENTENCE =
+  "Lucrările care nu se încadrează în definiția unei modificări, de exemplu pagini noi, redesign sau funcționalități noi, nu sunt incluse în abonament și îți facem pentru ele o ofertă separată înainte să începem lucrul.";
 
 test("no rendered pricing bullet stays English or repeats '/ lună' (sheet 31.10.2026)", () => {
   const data = validateSnapshot(JSON.parse(JSON.stringify(snapshot)));
@@ -285,12 +287,14 @@ test("no rendered pricing bullet stays English or repeats '/ lună' (sheet 31.10
   }
   const faq = out.match(/<!-- PRICING-FAQ:START[\s\S]*?<!-- PRICING-FAQ:END -->/u)[0];
   assert.ok(!/un număr de modificări pe website pe lună/u.test(faq));
-  assert.match(faq, /<b>Platinum<\/b> include modificări nelimitate pe website/u);
+  assert.match(faq, /<b>Bronze<\/b>, <b>Silver<\/b> și <b>Gold<\/b> includ un număr fix de modificări lunare, iar <b>Platinum<\/b> include modificări nelimitate\./u);
   assert.match(
     faq,
     /Numărul de modificări pe website și de postări social media din fiecare abonament se aplică pentru fiecare lună, atât la plata lunară, cât și la plata anuală\./u,
   );
   assert.ok(faq.includes(PLATINUM_UNLIMITED_FAQ_SENTENCE), "Platinum unlimited FAQ sentence missing");
+  assert.ok(faq.includes(OUT_OF_SCOPE_MODIFICATION_FAQ_SENTENCE));
+  assert.ok(faq.indexOf(PLATINUM_UNLIMITED_FAQ_SENTENCE) < faq.indexOf(OUT_OF_SCOPE_MODIFICATION_FAQ_SENTENCE));
   const dataAllLimited = validateSnapshot(JSON.parse(JSON.stringify(snapshot)));
   for (const row of dataAllLimited.Abonamente) {
     if (SHEET_SERVICII_20261031[row["Nume abonament"]]) {
@@ -304,6 +308,8 @@ test("no rendered pricing bullet stays English or repeats '/ lună' (sheet 31.10
     /<!-- PRICING-FAQ:START[\s\S]*?<!-- PRICING-FAQ:END -->/u,
   )[0];
   assert.ok(!faqAllLimited.includes(PLATINUM_UNLIMITED_FAQ_SENTENCE));
+  assert.ok(faqAllLimited.includes(OUT_OF_SCOPE_MODIFICATION_FAQ_SENTENCE));
+  assert.match(faqAllLimited, /Fiecare abonament include un număr fix de modificări lunare\./u);
 });
 
 /** Fake SOLON API: serves rows in pages and records requested URLs. */
@@ -426,4 +432,137 @@ test("resolvePricingData falls back to snapshot when live data is partial", asyn
   assert.ok(!resolved.errorMessage.includes("apiKey"));
   assert.ok(!resolved.errorMessage.includes("http"));
   assert.strictEqual(render(html, model(resolved.data)), html);
+});
+
+/** Servicii cells exactly as in sheet "SOLON API" tab Abonamente on 15.12.2026 (George's plan changes). */
+const SHEET_SERVICII_20261215 = {
+  Bronze: "- one-page website implementation;\n- 1 website update;\n- 1 social media post / month;",
+  Silver:
+    "- two-page website implementation;\n- 2 website updates;\n- Social Media management;\n- sync up to 2 social media profiles;\n- 2 social media posts;",
+  Gold: "- website implementation;\n- 3 website updates;\n- Google Busines management;\n- Social Media management;\n- sync up to 3 social media profiles;\n- 3 social media posts;",
+  Platinum:
+    "- custom digital platform implementation;\n- 6 platform updates;\n- Google Busines management;\n- Social Media management;\n- sync up to 6 social media profiles;\n- 10 social media posts;\n- 1 technical consulting session;",
+};
+
+test("15.12.2026 sheet phrases map to the Romanian George asked for", () => {
+  const cases = [
+    ["- one-page website implementation;", "Implementare one-page website"],
+    ["- two-page website implementation;", "Implementare two-page website"],
+    ["- custom digital platform implementation;", "Implementare platformă digitală personalizată"],
+    ["- 6 platform updates;", "6 modificări platformă"],
+    ["- unlimited platform updates;", "Modificări nelimitate pe platformă"],
+    ["- unlimited platform update / month;", "Modificări nelimitate pe platformă"],
+    ["- 10 platform updates;", "10 modificări platformă"],
+    ["- 1 platform update;", "1 modificare platformă"],
+    ["- 10 social media posts;", "10 postări social media"],
+    ["- 3 website updates;", "3 modificări pe website"],
+    ["- 3 social media posts;", "3 postări social media"],
+    ["- sync up to 2 social media profiles;", "Sincronizare până la 2 profile social media"],
+  ];
+  for (const [raw, expected] of cases) assert.strictEqual(roInclusion(raw), expected, raw);
+});
+
+test("committed snapshot matches the 15.12.2026 sheet and renders the new plan bullets", () => {
+  for (const row of snapshot.Abonamente) {
+    if (SHEET_SERVICII_20261215[row["Nume abonament"]]) {
+      assert.strictEqual(row.Servicii, SHEET_SERVICII_20261215[row["Nume abonament"]], row["Nume abonament"]);
+    }
+  }
+  const warnings = [];
+  const originalWarn = console.warn;
+  console.warn = (message) => warnings.push(String(message));
+  let out;
+  try {
+    out = render(html, model(validate(snapshot)));
+  } finally {
+    console.warn = originalWarn;
+  }
+  assert.deepStrictEqual(warnings.filter((w) => /no Romanian mapping/u.test(w)), []);
+  const block = out.match(/<!-- PRICING:START[\s\S]*?<!-- PRICING:END -->/u)[0];
+  /** @param {string} slug */
+  const bulletsOf = (slug) => {
+    const card = block.slice(block.indexOf("featured " + slug + " "));
+    const list = card.match(/<ul>[\s\S]*?<\/ul>/u)[0];
+    return [...list.matchAll(/<li><i class="bi bi-check"><\/i> ([^<]*)<\/li>/gu)].map((m) => m[1]);
+  };
+  assert.deepStrictEqual(bulletsOf("bronze"), [
+    "Implementare one-page website",
+    "1 modificare pe website",
+    "1 postare social media",
+  ]);
+  assert.deepStrictEqual(bulletsOf("silver"), [
+    "Implementare two-page website",
+    "2 modificări pe website",
+    "Management social media",
+    "Sincronizare până la 2 profile social media",
+    "2 postări social media",
+  ]);
+  assert.deepStrictEqual(bulletsOf("gold"), [
+    "Implementare website",
+    "3 modificări pe website",
+    "Management Google Business Profile",
+    "Management social media",
+    "Sincronizare până la 3 profile social media",
+    "3 postări social media",
+  ]);
+  assert.deepStrictEqual(bulletsOf("platinum"), [
+    "Implementare platformă digitală personalizată",
+    "6 modificări platformă",
+    "Management Google Business Profile",
+    "Management social media",
+    "Sincronizare până la 6 profile social media",
+    "10 postări social media",
+    "1 sesiune de consultanță tehnică",
+  ]);
+  assert.ok(!/nelimitat/iu.test(block), "no pricing bullet says unlimited any more");
+  const faq = out.match(/<!-- PRICING-FAQ:START[\s\S]*?<!-- PRICING-FAQ:END -->/u)[0];
+  assert.ok(!/nelimitat/iu.test(faq), "FAQ must not promise unlimited changes or posts");
+  assert.match(faq, /Fiecare abonament include un număr fix de modificări lunare\./u);
+  assert.ok(!faq.includes("modificări pe website în fiecare lună"), "FAQ must not call every plan's changes website changes");
+  assert.ok(faq.includes(OUT_OF_SCOPE_MODIFICATION_FAQ_SENTENCE));
+  assert.ok(!faq.includes(PLATINUM_UNLIMITED_FAQ_SENTENCE));
+  assert.deepStrictEqual(
+    ["bronze", "silver", "gold", "platinum"].map((slug) => bulletsOf(slug).find((line) => /^\d+ modific/u.test(line))),
+    [
+      "1 modificare pe website",
+      "2 modificări pe website",
+      "3 modificări pe website",
+      "6 modificări platformă",
+    ],
+  );
+  assert.ok(!/\d+\s*lei|suplimentar/iu.test(faq), "FAQ must not add a price for extra changes");
+  assert.ok(bulletsOf("platinum").includes("Sincronizare până la 6 profile social media"));
+  assert.ok(bulletsOf("gold").includes("3 postări social media"));
+});
+
+test("out-of-scope clause always renders and only the Platinum unlimited sentence is conditional", () => {
+  const limitedFaq = render(html, model(validate(snapshot))).match(/<!-- PRICING-FAQ:START[\s\S]*?<!-- PRICING-FAQ:END -->/u)[0];
+  assert.ok(limitedFaq.includes(OUT_OF_SCOPE_MODIFICATION_FAQ_SENTENCE));
+  assert.ok(!limitedFaq.includes(PLATINUM_UNLIMITED_FAQ_SENTENCE));
+
+  const data = validateSnapshot(JSON.parse(JSON.stringify(snapshot)));
+  const platinum = data.Abonamente.find((row) => row["Nume abonament"] === "Platinum");
+  platinum.Servicii = platinum.Servicii.replace("- 6 platform updates;", "- unlimited platform updates;");
+  const unlimitedFaq = render(html, model(validate(data))).match(/<!-- PRICING-FAQ:START[\s\S]*?<!-- PRICING-FAQ:END -->/u)[0];
+  assert.ok(unlimitedFaq.includes(OUT_OF_SCOPE_MODIFICATION_FAQ_SENTENCE));
+  assert.ok(unlimitedFaq.includes(PLATINUM_UNLIMITED_FAQ_SENTENCE));
+  assert.ok(unlimitedFaq.indexOf(PLATINUM_UNLIMITED_FAQ_SENTENCE) < unlimitedFaq.indexOf(OUT_OF_SCOPE_MODIFICATION_FAQ_SENTENCE));
+});
+
+test("unlimited platform updates count as unlimited platform modifications", () => {
+  assert.strictEqual(roInclusion("- unlimited platform updates;"), "Modificări nelimitate pe platformă");
+  const data = validateSnapshot(JSON.parse(JSON.stringify(snapshot)));
+  const platinum = data.Abonamente.find((row) => row["Nume abonament"] === "Platinum");
+  platinum.Servicii = platinum.Servicii.replace("- 6 platform updates;", "- unlimited platform updates;");
+  const out = render(html, model(validate(data)));
+  const block = out.match(/<!-- PRICING:START[\s\S]*?<!-- PRICING:END -->/u)[0];
+  const card = block.slice(block.indexOf("featured platinum "));
+  const list = card.match(/<ul>[\s\S]*?<\/ul>/u)[0];
+  const bullets = [...list.matchAll(/<li><i class="bi bi-check"><\/i> ([^<]*)<\/li>/gu)].map((match) => match[1]);
+  assert.ok(bullets.includes("Modificări nelimitate pe platformă"));
+  assert.ok(bullets.includes("Sincronizare până la 6 profile social media"));
+  assert.ok(bullets.includes("10 postări social media"));
+  const faq = out.match(/<!-- PRICING-FAQ:START[\s\S]*?<!-- PRICING-FAQ:END -->/u)[0];
+  assert.match(faq, /<b>Platinum<\/b> include modificări nelimitate\./u);
+  assert.ok(faq.includes(PLATINUM_UNLIMITED_FAQ_SENTENCE));
 });

@@ -1,11 +1,13 @@
 "use strict";
 
 /**
- * One JSON-LD check for every built blog post:
- * exactly one application/ld+json block, it parses, Article has an image,
- * each FAQ question matches its own visible answer, and each HowTo step
- * name matches the visible headings in order with step text quoted inside
- * that step's section. Scripts are stripped before the visible comparison.
+ * JSON-LD check for every built blog post.
+ * Each post has two application/ld+json scripts: the article document
+ * (Article, plus FAQPage, HowTo, or DefinedTermSet when the post has them)
+ * and a separate BreadcrumbList. The article document parses, Article has
+ * an image, each FAQ question matches its own visible answer, and each HowTo
+ * step name matches the visible headings in order with step text quoted
+ * inside that step's section. Scripts are stripped before the visible comparison.
  */
 
 const assert = require("node:assert/strict");
@@ -284,38 +286,50 @@ test("every blog post has one JSON-LD block whose FAQ and HowTo match the visibl
     const html = fs.readFileSync(file, "utf8");
     const rel = path.relative(path.join(__dirname, ".."), file);
     const blocks = jsonLdBlocks(html);
-
-    if (blocks.length !== 1) {
-      failures.push(`${rel}: expected exactly 1 JSON-LD block, found ${blocks.length}`);
-      continue;
+    /** @type {object[]} */
+    const docs = [];
+    for (const block of blocks) {
+      try {
+        docs.push(JSON.parse(block));
+      } catch (error) {
+        const message = error instanceof Error ? error.message : String(error);
+        failures.push(`${rel}: JSON-LD did not parse: ${message}`);
+      }
     }
+    if (docs.length !== blocks.length) continue;
 
-    let data = null;
-    try {
-      data = JSON.parse(blocks[0]);
-    } catch (error) {
-      const message = error instanceof Error ? error.message : String(error);
-      failures.push(`${rel}: JSON-LD did not parse: ${message}`);
-      continue;
+    let breadcrumbDocs = 0;
+    let contentDocs = 0;
+    for (const data of docs) {
+      const nodes = nodesOf(data).filter((node) => node && typeof node === "object");
+      const onlyBreadcrumb = nodes.length === 1 && nodes[0]["@type"] === "BreadcrumbList";
+      if (onlyBreadcrumb) {
+        breadcrumbDocs += 1;
+        continue;
+      }
+      contentDocs += 1;
+      for (const node of nodes) {
+        if (node["@type"] === "Article" && !node.image) {
+          failures.push(`${rel}: Article JSON-LD has no image`);
+        }
+
+        if (node["@type"] === "FAQPage" && Array.isArray(node.mainEntity)) {
+          postsWithFaq += 1;
+          const mismatches = faqPairMismatches(faqPairsFromNode(node), extractVisibleFaqPairs(html));
+          mismatches.forEach((message) => failures.push(`${rel}: ${message}`));
+        }
+
+        if (node["@type"] === "HowTo" && Array.isArray(node.step) && node.step.length > 0) {
+          const mismatches = howtoMismatches(html, node.step);
+          mismatches.forEach((message) => failures.push(`${rel}: ${message}`));
+        }
+      }
     }
-
-    for (const node of nodesOf(data)) {
-      if (!node || typeof node !== "object") continue;
-
-      if (node["@type"] === "Article" && !node.image) {
-        failures.push(`${rel}: Article JSON-LD has no image`);
-      }
-
-      if (node["@type"] === "FAQPage" && Array.isArray(node.mainEntity)) {
-        postsWithFaq += 1;
-        const mismatches = faqPairMismatches(faqPairsFromNode(node), extractVisibleFaqPairs(html));
-        mismatches.forEach((message) => failures.push(`${rel}: ${message}`));
-      }
-
-      if (node["@type"] === "HowTo" && Array.isArray(node.step) && node.step.length > 0) {
-        const mismatches = howtoMismatches(html, node.step);
-        mismatches.forEach((message) => failures.push(`${rel}: ${message}`));
-      }
+    if (breadcrumbDocs !== 1) {
+      failures.push(`${rel}: expected 1 BreadcrumbList JSON-LD, found ${breadcrumbDocs}`);
+    }
+    if (contentDocs !== 1) {
+      failures.push(`${rel}: expected 1 content JSON-LD document, found ${contentDocs}`);
     }
   }
 
