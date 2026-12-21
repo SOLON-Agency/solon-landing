@@ -1,6 +1,6 @@
 ---
 title: "Planul de marketing pe 2027 pentru cabinetul tău: un model pe o singură pagină"
-seo_title: "Plan de marketing 2027 pentru cabinet avocatură: model pe o singură pagină"
+seo_title: "Plan de marketing 2027 pentru cabinet avocatură"
 date: "2026-12-21"
 slug: "plan-de-marketing-2027-cabinet-avocat"
 description: "Model complet de plan de marketing pe 2027 pentru cabinete cu 1–3 avocați: obiective interne, 3 canale potrivite, buget realist și ce măsori lunar."
