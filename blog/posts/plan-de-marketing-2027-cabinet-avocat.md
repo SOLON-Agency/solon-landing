@@ -55,7 +55,7 @@ json_ld: |-
             "name": "Care sunt cele 3 canale de marketing potrivite pentru un cabinet mic?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Website-ul cabinetului (pagini clare pentru fiecare arie de practică și informații de contact ușor de găsit), Google Business Profile (vizibilitate locală gratuită în Google Maps și Google Search) și conținut informativ sau prezență profesională pe LinkedIn. Acestea sunt canale cu costuri reduse, compatibile cu regulile UNBR și potrivite pentru cabinete cu resurse limitate."
+              "text": "Website-ul cabinetului (pagini clare pentru fiecare arie de practică și informații de contact ușor de găsit), Google Business Profile (vizibilitate locală gratuită în Google Maps și Google Search) și conținut informativ sau prezență profesională pe LinkedIn. Acestea sunt canale cu costuri reduse, pe care le poți folosi cu respectarea regulilor UNBR privind publicitatea, potrivite pentru cabinete cu resurse limitate."
             }
           },
           {
@@ -120,7 +120,7 @@ Cu alte cuvinte: dacă ai un obiectiv intern de 15 cereri noi pe lună, acel num
 
 Cifrele interne îți arată dacă direcția este bună; nu sunt material de publicitate.
 
-Același principiu se aplică recenziilor și testimonialelor: Statutul profesiei de avocat interzice nominalizarea clienților și indicarea litigiilor în publicitate (Statutul profesiei de avocat, Anexa XXXIV - Ghidul de bune practici privind publicitatea, pct. 4 lit. c) și g)). Orice detaliu care ar permite identificarea unui client sau a unei cauze trebuie evitat.
+Același principiu se aplică recenziilor și testimonialelor: Ghidul de bune practici privind publicitatea (Anexa XXXIV la Statutul profesiei de avocat, pct. 3.1 lit. c) interzice nominalizarea clienților din portofoliu și indicarea litigiilor în care ai fost implicat. Codul deontologic (art. 20 alin. (6) și (7)) exclude, de asemenea, mențiunile despre rezultatele obținute și identitatea clienților, precum și folosirea notorietății unui client. Dacă vrei totuși să prezinți o speță, chiar fără date de identificare, verifică mai întâi cu baroul tău.
 
 ## 3. Pasul 1 - Stabilește obiective interne realiste
 
@@ -130,7 +130,7 @@ Exemple de obiective interne pentru 2027:
 
 - Crești numărul de cereri noi primite prin formularul de contact de pe website de la 2 pe lună la 6 pe lună.
 - Ajungi la 200 de vizite organice pe lună pe website până în luna septembrie.
-- Completezi profilul Google Business Profile cu fotografii și câteva recenzii de la clienți mulțumiți.
+- Completezi profilul Google Business Profile cu fotografii reale ale biroului, programul actualizat și descrierea ariilor de practică.
 - Publici un articol informativ pe lună timp de 6 luni consecutive.
 - Reduci timpul mediu de răspuns la o cerere nouă de la 48 de ore la 24 de ore.
 
@@ -193,20 +193,20 @@ Cele mai importante aspecte pentru 2027:
 - **Numele din profil** trebuie să fie exact denumirea formei de exercitare a profesiei, fără cuvinte cheie adăugate. Regulile Google cer numele real al afacerii, iar Decizia interpretativă a Consiliului UNBR nr. 125/2024 precizează că și domeniile web pot conține termeni generici doar în asociere cu numele sau inițialele formei de exercitare a profesiei.
 - **Adresa, telefonul și programul** trebuie să fie identice cu cele de pe website. Neconcordanțele afectează vizibilitatea locală.
 - **Fotografii reale ale biroului** măresc credibilitatea profilului.
-- **Recenziile** de la clienți mulțumiți sunt binevenite. Nu cere recenzii cu promisiuni sau reduceri și nu răspunde la recenzii cu informații din dosare.
+- **Recenziile** pot apărea în profil, dar tratează-le cu prudență: nu le soliciți doar de la clienții mulțumiți, nu oferi nimic în schimb și nu răspunde cu informații din dosare sau care confirmă că persoana ți-a fost client. Înainte să inviți clienți să lase recenzii, verifică cu baroul tău ce este permis.
 
 Un ghid complet de creare și optimizare a profilului găsești în articolul despre [Google Business Profile pentru avocați](../google-business-profile-avocati/).
 
 ## 8. Canalul 3 - Conținut informativ și prezență profesională
 
-Marketingul de conținut înseamnă publicarea constantă de articole, ghiduri sau postări care răspund întrebărilor reale ale publicului tău. Statutul profesiei de avocat include printre mijloacele de publicitate permise exprimarea publică a opiniilor cu privire la probleme juridice, publicarea de articole de specialitate și participarea la dezbateri publice (Statutul profesiei de avocat, art. 243 alin. (1) lit. b), c) și d)).
+Marketingul de conținut înseamnă publicarea constantă de articole, ghiduri sau postări care răspund întrebărilor reale ale publicului tău. Ghidul de bune practici privind publicitatea (Anexa XXXIV la Statutul profesiei de avocat, pct. 4 lit. g) și i)) enumeră printre mijloacele permise blogurile, paginile proprii pe rețelele sociale și publicarea de articole de specialitate online. Codul deontologic (art. 20 alin. (2)) precizează că participarea la o dezbatere despre chestiuni de interes public nu este considerată publicitate.
 
 Câteva reguli practice:
 
 - **Scrie despre probleme, nu despre tine**. Un articol despre pașii unui litigiu comercial atrage mai mult decât o postare despre realizările cabinetului.
 - **Un articol pe lună este mai bun decât niciunul**. Consistența contează mai mult decât frecvența. Nu îți propune 4 articole pe săptămână dacă resursele nu permit.
 - **LinkedIn** este platforma potrivită pentru avocați care lucrează cu clienți B2B sau instituționali. Poți republica articolele de pe website sau publica postări scurte cu informații utile din practica ta.
-- **Newsletter-ul**, dacă îl pornești, se trimite **doar către abonați** care și-au dat acordul în mod explicit (art. 12 alin. (1) din Legea nr. 506/2004 privind comunicările comerciale electronice nesolicitate).
+- **Newsletter-ul**, dacă îl pornești, se trimite **doar către abonați** care și-au exprimat în prealabil acordul expres (art. 12 alin. (1) din Legea nr. 506/2004; art. 6 alin. (1) lit. a) și art. 7 din GDPR). Fiecare e-mail arată clar cine îl trimite și cum se poate dezabona destinatarul, iar conținutul rămâne informativ: noutăți legislative, jurisprudență și activitatea cabinetului (Anexa XXXIV, pct. 4 lit. h)).
 - **Nu publica detalii din dosare**, chiar anonimizate, fără a verifica în prealabil cu baroul tău dacă forma concretă este permisă.
 
 Ce este permis și ce nu ai voie să publici ca avocat online găsești detaliat în ghidul despre [ce are voie un avocat să publice online](../ce-are-voie-avocat-sa-publice-online/).
@@ -245,12 +245,12 @@ Iată modelul complet pe care îl poți completa pentru cabinetul tău. Ține-l 
 | **Publicul țintă principal** | Ex.: persoane fizice din București cu litigii de dreptul muncii sau dreptul familiei |
 | **Publicul țintă secundar** | Ex.: IMM-uri din zona noastră cu nevoi de drept comercial |
 | **Canal 1 - Website** | Acțiune 2027: completez paginile de arii de practică; verific viteza și formularul lunar |
-| **Canal 2 - Google Business Profile** | Acțiune 2027: adaug fotografii, solicit recenzii de la clienți mulțumiți, actualizez programul |
+| **Canal 2 - Google Business Profile** | Acțiune 2027: adaug fotografii, actualizez programul și descrierea ariilor de practică |
 | **Canal 3 - Conținut informativ** | Acțiune 2027: 1 articol/lună pe website; republicare pe LinkedIn |
 | **Buget lunar estimat** | Ex.: 350 RON/lună (hosting + mentenanță) + 3 ore timp |
 | **Rezervă anuală** | Ex.: 1.500 RON pentru audit digital în T2 |
 | **Indicatori lunari** | Nr. cereri primite / vizite website / apeluri din GBP |
-| **Revizuire trimestrială** | Dată fixă: prima zi de luni din aprilie, iulie, octombrie, ianuarie |
+| **Revizuire trimestrială** | Dată fixă: prima luni din aprilie, iulie, octombrie, ianuarie |
 
 </div>
 
@@ -270,6 +270,8 @@ O verificare lunară de 30 de minute este suficientă. Urmărești trei categori
 - Vizitele pe website în luna respectivă (din Google Analytics sau Google Search Console).
 - Numărul de afișări și clicuri din Google Search Console.
 - Numărul de vizualizări ale profilului Google Business Profile.
+
+Dacă folosești Google Analytics, activează-l doar după acordul vizitatorului prin bannerul de cookies (art. 4 alin. (5) din Legea nr. 506/2004).
 
 **Indicatori de conținut (dacă produci):**
 - Numărul de articole publicate.
@@ -315,7 +317,7 @@ Poți urmări intern câte cereri ai primit, câte vizite are website-ul și câ
 
 ### Care sunt cele 3 canale de marketing potrivite pentru un cabinet mic?
 
-Website-ul cabinetului (pagini clare pentru fiecare arie de practică și informații de contact ușor de găsit), Google Business Profile (vizibilitate locală gratuită în Google Maps și Google Search) și conținut informativ sau prezență profesională pe LinkedIn. Acestea sunt canale cu costuri reduse, compatibile cu regulile UNBR și potrivite pentru cabinete cu resurse limitate.
+Website-ul cabinetului (pagini clare pentru fiecare arie de practică și informații de contact ușor de găsit), Google Business Profile (vizibilitate locală gratuită în Google Maps și Google Search) și conținut informativ sau prezență profesională pe LinkedIn. Acestea sunt canale cu costuri reduse, pe care le poți folosi cu respectarea regulilor UNBR privind publicitatea, potrivite pentru cabinete cu resurse limitate.
 
 ### Care este un buget realist de marketing pentru un cabinet cu 1–3 avocați în 2027?
 
@@ -335,9 +337,7 @@ Dacă vrei un punct de pornire mai structurat sau vrei să înțelegi ce funcți
 
 ---
 
-> *Prezentul articol are un caracter pur informativ și educațional și nu constituie consultanță juridică în sensul Legii nr. 51/1995. Pentru asistență personalizată, consultă un avocat specializat.*
->
-> *Informațiile din acest articol au caracter general și nu reprezintă consultanță juridică.*
+> *Prezentul articol are un caracter pur informativ și educațional și nu constituie consultanță juridică în sensul Legii nr. 51/1995. Pentru asistență personalizată, consultă un avocat.*
 >
 > *Articol redactat cu asistență AI, verificat și asumat editorial de echipa SOLON.*
 
@@ -352,4 +352,3 @@ Dacă vrei un punct de pornire mai structurat sau vrei să înțelegi ce funcți
 
 Ghidul este realizat de echipa SOLON, agenția digitală pentru avocați din România. Lucrăm cu cabinete și societăți de avocatură la website-uri, SEO, branding și vizibilitate online. Alte resurse pe [solon.agency](https://solon.agency/).
 
-<!-- AI-Assisted Content | Verified by SOLON Editorial | Model: Claude | Compliance: EU AI Act Art. 50 -->

@@ -56,6 +56,7 @@ const PROTECTED_TOKEN = "__HUMANIZE_PROTECTED_";
  */
 const LEGAL_CLEARED_HUMANIZE_SKIP_FILENAMES = [
   "banner-cookies-website-cabinet.md",
+  "plan-de-marketing-2027-cabinet-avocat.md",
   "proiect-modificare-legea-51-1995-website-avocat.md",
   "viteza-website-avocat.md",
 ];
