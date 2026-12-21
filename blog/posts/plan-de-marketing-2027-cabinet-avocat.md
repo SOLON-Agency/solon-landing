@@ -250,7 +250,7 @@ Iată modelul complet pe care îl poți completa pentru cabinetul tău. Ține-l 
 | **Buget lunar estimat** | Ex.: 350 RON/lună (hosting + mentenanță) + 3 ore timp |
 | **Rezervă anuală** | Ex.: 1.500 RON pentru audit digital în T2 |
 | **Indicatori lunari** | Nr. cereri primite / vizite website / apeluri din GBP |
-| **Revizuire trimestrială** | Dată fixă: prima luni din aprilie, iulie, octombrie, ianuarie |
+| **Revizuire trimestrială** | Dată fixă: prima zi de luni din aprilie, iulie, octombrie, ianuarie |
 
 </div>
 
