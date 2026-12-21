@@ -63,7 +63,7 @@ json_ld: |-
             "name": "Care este un buget realist de marketing pentru un cabinet cu 1–3 avocați în 2027?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Un buget de bază acoperă mentenanța și eventuala optimizare a website-ului (100–300 RON/lună), Google Business Profile este gratuit și necesită doar timp pentru întreținere, iar conținutul informativ poate fi produs intern. Un sprijin extern specializat (audit digital, strategie, optimizare SEO) costă de obicei 300–1.000 RON pe proiect sau lună, în funcție de volum."
+              "text": "Un buget de bază acoperă mentenanța și eventuala optimizare a website-ului (100–300 RON/lună), Google Business Profile este gratuit și necesită doar timp pentru întreținere, iar conținutul informativ poate fi produs intern. Un sprijin extern specializat (audit digital, strategie, optimizare SEO) costă de obicei 500–1.000 RON pe proiect sau lună, în funcție de volum."
             }
           },
           {
@@ -86,7 +86,7 @@ Decembrie este luna în care mulți avocați își propun că în 2027 vor face 
 
 <div class="row justify-content-center my-4">
   <div class="col-md-8">
-    <img src="../../assets/img/undraw_online-organizer_1kdy.png" alt="Ilustrație: plan de marketing pe o singură pagină pentru cabinet de avocatură" class="img-fluid rounded shadow-sm" loading="lazy" decoding="async" />
+    <img src="../../assets/img/undraw_online-organizer_1kdy.png" alt="Ilustrație: plan de marketing pe o singură pagină pentru cabinet de avocatură" class="img-fluid rounded shadow-sm" width="1418" height="907" loading="lazy" decoding="async" />
   </div>
 </div>
 
@@ -120,7 +120,7 @@ Cu alte cuvinte: dacă ai un obiectiv intern de 15 cereri noi pe lună, acel num
 
 Cifrele interne îți arată dacă direcția este bună; nu sunt material de publicitate.
 
-Același principiu se aplică recenziilor și testimonialelor: Statutul profesiei de avocat interzice nominalizarea clienților și indicarea litigiilor în publicitate. Ghidul de bune practici adaugă că prezentarea unui obiectiv realizat cu succes nu este, în sine, o încălcare, dar orice detaliu care ar permite identificarea clientului sau a cauzei trebuie evitat.
+Același principiu se aplică recenziilor și testimonialelor: Statutul profesiei de avocat interzice nominalizarea clienților și indicarea litigiilor în publicitate (Statutul profesiei de avocat, Anexa XXXIV - Ghidul de bune practici privind publicitatea, pct. 4 lit. c) și g)). Orice detaliu care ar permite identificarea unui client sau a unei cauze trebuie evitat.
 
 ## 3. Pasul 1 - Stabilește obiective interne realiste
 
@@ -130,7 +130,7 @@ Exemple de obiective interne pentru 2027:
 
 - Crești numărul de cereri noi primite prin formularul de contact de pe website de la 2 pe lună la 6 pe lună.
 - Ajungi la 200 de vizite organice pe lună pe website până în luna septembrie.
-- Completezi profilul Google Business Profile cu fotografii și cel puțin 10 recenzii de la clienți mulțumiți.
+- Completezi profilul Google Business Profile cu fotografii și câteva recenzii de la clienți mulțumiți.
 - Publici un articol informativ pe lună timp de 6 luni consecutive.
 - Reduci timpul mediu de răspuns la o cerere nouă de la 48 de ore la 24 de ore.
 
@@ -162,7 +162,7 @@ Cele mai potrivite 3 canale pentru un cabinet mic sunt:
 2. **Google Business Profile** - vizibilitate locală gratuită, direct în Google Search și Google Maps.
 3. **Conținut informativ și prezență profesională** - articole pe website sau postări pe LinkedIn.
 
-Poți adăuga un al patrulea canal mai târziu, după ce primele trei funcționează. Nu adăuga Instagram sau TikTok dacă nu ai resursele să le întrețineți la un nivel decent; o prezență abandonată face mai mult rău decât absența.
+Poți adăuga un al patrulea canal mai târziu, după ce primele trei funcționează. Nu adăuga Instagram sau TikTok dacă nu ai resursele să le întreții la un nivel decent; o prezență abandonată face mai mult rău decât absența.
 
 ## 6. Canalul 1 - Website-ul cabinetului
 
@@ -174,13 +174,13 @@ Pentru 2027, un website eficient al unui cabinet mic trebuie să bifeze minimum 
 - **Date de contact vizibile pe orice pagină**: numărul de telefon și adresa de e-mail ușor de găsit, nu ascunse în meniu.
 - **Pagina „Despre cabinet”** cu date reale: formele de exercitare a profesiei, baroul de care aparții, experiența relevantă - fără superlative și fără referințe la rezultate.
 - **Formularul de contact** care funcționează și la care răspunzi în timp rezonabil.
-- **Certificate SSL activ** și website care se deschide rapid pe telefon. Dacă nu știi cum stai la capitolul viteză, testează cu instrumente gratuite cum arată în ghidul despre [viteza website-ului de avocat](../viteza-website-avocat/).
+- **Certificat SSL activ** și website care se deschide rapid pe telefon. Dacă nu știi cum stai la capitolul viteză, testează cu instrumente gratuite cum arată în ghidul despre [viteza website-ului de avocat](../viteza-website-avocat/).
 
 Nu ai nevoie de un website spectaculos. Ai nevoie de un website clar, corect și funcțional.
 
 <div class="row justify-content-center my-4">
   <div class="col-md-8">
-    <img src="../../assets/img/undraw_complete-task_qgwk.png" alt="Ilustrație: checklist și plan de verificare lunară pentru marketingul cabinetului de avocatură" class="img-fluid rounded shadow-sm" loading="lazy" decoding="async" />
+    <img src="../../assets/img/undraw_complete-task_qgwk.png" alt="Ilustrație: checklist și plan de verificare lunară pentru marketingul cabinetului de avocatură" class="img-fluid rounded shadow-sm" width="1494" height="1242" loading="lazy" decoding="async" />
   </div>
 </div>
 
@@ -199,21 +199,21 @@ Un ghid complet de creare și optimizare a profilului găsești în articolul de
 
 ## 8. Canalul 3 - Conținut informativ și prezență profesională
 
-Marketingul de conținut înseamnă publicarea constantă de articole, ghiduri sau postări care răspund întrebărilor reale ale publicului tău. Statutul profesiei de avocat permite exprimarea publică a opiniilor cu privire la probleme juridice, publicarea de articole de specialitate și participarea la dezbateri publice - toate acestea sunt forme permise de publicitate.
+Marketingul de conținut înseamnă publicarea constantă de articole, ghiduri sau postări care răspund întrebărilor reale ale publicului tău. Statutul profesiei de avocat include printre mijloacele de publicitate permise exprimarea publică a opiniilor cu privire la probleme juridice, publicarea de articole de specialitate și participarea la dezbateri publice (Statutul profesiei de avocat, art. 243 alin. (1) lit. b), c) și d)).
 
 Câteva reguli practice:
 
 - **Scrie despre probleme, nu despre tine**. Un articol despre pașii unui litigiu comercial atrage mai mult decât o postare despre realizările cabinetului.
 - **Un articol pe lună este mai bun decât niciunul**. Consistența contează mai mult decât frecvența. Nu îți propune 4 articole pe săptămână dacă resursele nu permit.
 - **LinkedIn** este platforma potrivită pentru avocați care lucrează cu clienți B2B sau instituționali. Poți republica articolele de pe website sau publica postări scurte cu informații utile din practica ta.
-- **Newsletter-ul**, dacă îl pornești, se trimite **doar către abonați** care și-au dat acordul în mod explicit, conform regulilor GDPR și ale Legii nr. 506/2004.
+- **Newsletter-ul**, dacă îl pornești, se trimite **doar către abonați** care și-au dat acordul în mod explicit (art. 12 alin. (1) din Legea nr. 506/2004 privind comunicările comerciale electronice nesolicitate).
 - **Nu publica detalii din dosare**, chiar anonimizate, fără a verifica în prealabil cu baroul tău dacă forma concretă este permisă.
 
 Ce este permis și ce nu ai voie să publici ca avocat online găsești detaliat în ghidul despre [ce are voie un avocat să publice online](../ce-are-voie-avocat-sa-publice-online/).
 
 ## 9. Pasul 4 - Bugetul realist pentru 2027
 
-Cel mai frecvent greșit este fie subestimarea costurilor (și dezamăgirea care urmează), fie supraestimarea lor (și blocajul). Iată un cadru realist pentru un cabinet cu 1–3 avocați:
+Cea mai frecventă greșeală este fie subestimarea costurilor (și dezamăgirea care urmează), fie supraestimarea lor (și blocajul). Iată un cadru orientativ pentru un cabinet cu 1–3 avocați:
 
 <div class="table-wrap">
 
@@ -229,7 +229,7 @@ Cel mai frecvent greșit este fie subestimarea costurilor (și dezamăgirea care
 
 </div>
 
-Un buget de pornire decent, fără investiții mari, se situează în jurul a **300–600 RON/lună** dacă produci conținut intern și nu ai nevoie de servicii externe în fiecare lună. Adaugă o rezervă anuală de 1.000–2.000 RON pentru proiecte punctuale (audit, fotografii, optimizări).
+Un buget de pornire decent, fără investiții mari, se situează în jurul a **200–500 RON/lună** (orientativ) dacă produci conținut intern și nu ai nevoie de servicii externe în fiecare lună. Adaugă o rezervă anuală de 1.000–2.000 RON pentru proiecte punctuale (audit, fotografii, optimizări).
 
 Nu include în bugetul de marketing costul timpului tău - dar planifică-l. Dacă un avocat alocă 3 ore pe lună pentru marketing, aceea este o resursă reală pe care trebuie să o programezi.
 
@@ -245,12 +245,12 @@ Iată modelul complet pe care îl poți completa pentru cabinetul tău. Ține-l 
 | **Publicul țintă principal** | Ex.: persoane fizice din București cu litigii de dreptul muncii sau dreptul familiei |
 | **Publicul țintă secundar** | Ex.: IMM-uri din zona noastră cu nevoi de drept comercial |
 | **Canal 1 - Website** | Acțiune 2027: completez paginile de arii de practică; verific viteza și formularul lunar |
-| **Canal 2 - Google Business Profile** | Acțiune 2027: adaug fotografii, solicit 5 recenzii noi, actualizez programul |
-| **Canal 3 - Conținut informativ** | Acțiune 2027: 1 articol/lună pe website; repub pe LinkedIn |
+| **Canal 2 - Google Business Profile** | Acțiune 2027: adaug fotografii, solicit recenzii de la clienți mulțumiți, actualizez programul |
+| **Canal 3 - Conținut informativ** | Acțiune 2027: 1 articol/lună pe website; republicare pe LinkedIn |
 | **Buget lunar estimat** | Ex.: 350 RON/lună (hosting + mentenanță) + 3 ore timp |
 | **Rezervă anuală** | Ex.: 1.500 RON pentru audit digital în T2 |
 | **Indicatori lunari** | Nr. cereri primite / vizite website / apeluri din GBP |
-| **Revizuire trimestrială** | Dată fixă: primul luni din aprilie, iulie, octombrie, ianuarie |
+| **Revizuire trimestrială** | Dată fixă: prima zi de luni din aprilie, iulie, octombrie, ianuarie |
 
 </div>
 
@@ -319,7 +319,7 @@ Website-ul cabinetului (pagini clare pentru fiecare arie de practică și inform
 
 ### Care este un buget realist de marketing pentru un cabinet cu 1–3 avocați în 2027?
 
-Un buget de bază acoperă mentenanța și eventuala optimizare a website-ului (100–300 RON/lună), Google Business Profile este gratuit și necesită doar timp pentru întreținere, iar conținutul informativ poate fi produs intern. Un sprijin extern specializat (audit digital, strategie, optimizare SEO) costă de obicei 300–1.000 RON pe proiect sau lună, în funcție de volum.
+Un buget de bază acoperă mentenanța și eventuala optimizare a website-ului (100–300 RON/lună), Google Business Profile este gratuit și necesită doar timp pentru întreținere, iar conținutul informativ poate fi produs intern. Un sprijin extern specializat (audit digital, strategie, optimizare SEO) costă de obicei 500–1.000 RON pe proiect sau lună, în funcție de volum.
 
 ### Când merită să ceri ajutor extern pentru marketingul cabinetului?
 
