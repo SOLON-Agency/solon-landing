@@ -254,7 +254,7 @@ Folosește tabelul de mai jos pentru a verifica periodic că separarea digitală
 
 Verifică acest tabel de fiecare dată când adaugi un canal nou sau când actualizezi semnăturile și profilurile de pe platformele digitale.
 
-*Notă: coloanele „Linkuri încrucișate" și „Mențiuni reciproce" pentru Societatea comercială sunt marcate ca „Nerecomandate" — reprezintă practici de evitat din perspectiva clarității, nu interdicții impuse firmei de Codul deontologic al avocaților.*
+*Notă: rândurile „Linkuri încrucișate" și „Mențiuni reciproce" pentru Societatea comercială sunt marcate ca „Nerecomandate" — reprezintă practici de evitat din perspectiva clarității, nu interdicții impuse firmei de Codul deontologic al avocatului român.*
 
 ## 13. Întrebări frecvente
 
