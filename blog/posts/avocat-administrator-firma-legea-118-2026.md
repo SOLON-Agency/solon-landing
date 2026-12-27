@@ -40,7 +40,7 @@ json_ld: |-
             "name": "Pot fi avocat și administrator de firmă în același timp după Legea 118/2026?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Da, din 6 iulie 2026 Legea nr. 118/2026 permite avocaților să fie administratori sau membri în consiliul de administrație al unei societăți reglementate de Legea nr. 31/1990, cu condiția ca obiectul de activitate al societății să nu aducă atingere principiilor fundamentale ale profesiei și exercitarea funcției să nu genereze conflicte de interese. Verifică cu baroul tău înainte de a accepta funcția, deoarece Statutul nu a fost încă actualizat la data de 27 decembrie 2026."
+              "text": "Da, din 6 iulie 2026 Legea nr. 118/2026 permite avocaților să fie administratori sau membri în consiliul de administrație al unei societăți reglementate de Legea nr. 31/1990, cu condiția ca obiectul de activitate al societății să nu aducă atingere principiilor fundamentale ale profesiei și exercitarea funcției să nu genereze conflicte de interese. Verifică cu baroul tău înainte de a accepta funcția, deoarece nu am găsit publicată o actualizare a Statutului la data de 27 decembrie 2026."
             }
           },
           {
@@ -168,7 +168,7 @@ Primul pas în separarea online este vizual. Dacă denumirea, logo-ul sau paleta
 
 - **Denumire diferită**: SRL-ul nu ar trebui să preia numele cabinetului. „Cabinet Avocat Ion Popescu” și „IP Consulting SRL” au denumiri distincte și nu se suprapun în percepția publicului.
 - **Logo diferit**: chiar dacă există un fir comun de stil personal, logo-ul cabinetului și cel al firmei nu trebuie să fie identice sau confundabile la prima vedere.
-- **Paletă cromatică separată**: utilizarea acelorași culori pentru ambele entități creează riscul de asociere vizuală neintentionată.
+- **Paletă cromatică separată**: utilizarea acelorași culori pentru ambele entități creează riscul de asociere vizuală neintenționată.
 - **Manual de brand separat**: documentul care definește regulile vizuale și de ton ale cabinetului nu trebuie să înglobeze firma comercială. Dacă nu ai încă un manual de brand pentru cabinet, poți citi despre ce conține și de ce este util în [ghidul despre manualul de brand pentru avocați](../ce-este-un-manual-de-brand-pentru-avocati/).
 
 Identitățile vizuale distincte reduc riscul de confuzie în ochii clienților, al instanțelor și al publicului și susțin claritatea separării dintre activitățile celor două entități.
@@ -246,8 +246,8 @@ Folosește tabelul de mai jos pentru a verifica periodic că separarea digitală
 | Google Business Profile | Fișă cabinet (categorie juridică) | Fișă firmă (categorie comercială) |
 | Schema.org | `LegalService` / `Attorney` | Tipul corespunzător activității |
 | Blog și conținut | Teme juridice exclusiv | Teme comerciale, dacă e cazul |
-| Linkuri încrucișate | Absente | Absente |
-| Mențiuni reciproce | Absente | Absente |
+| Linkuri încrucișate | Absente | Nerecomandate |
+| Mențiuni reciproce | Absente | Nerecomandate |
 | Active în RPA | Domenii, licențe, cloud avocațial | Nu se înscriu în RPA |
 
 </div>
@@ -258,7 +258,7 @@ Verifică acest tabel de fiecare dată când adaugi un canal nou sau când actua
 
 ### Pot fi avocat și administrator de firmă în același timp după Legea 118/2026?
 
-Da, din 6 iulie 2026 Legea nr. 118/2026 permite avocaților să fie administratori sau membri în consiliul de administrație al unei societăți reglementate de Legea nr. 31/1990, cu condiția ca obiectul de activitate al societății să nu aducă atingere principiilor fundamentale ale profesiei și exercitarea funcției să nu genereze conflicte de interese. Verifică cu baroul tău înainte de a accepta funcția, deoarece Statutul nu a fost încă actualizat la data de 27 decembrie 2026.
+Da, din 6 iulie 2026 Legea nr. 118/2026 permite avocaților să fie administratori sau membri în consiliul de administrație al unei societăți reglementate de Legea nr. 31/1990, cu condiția ca obiectul de activitate al societății să nu aducă atingere principiilor fundamentale ale profesiei și exercitarea funcției să nu genereze conflicte de interese. Verifică cu baroul tău înainte de a accepta funcția, deoarece nu am găsit publicată o actualizare a Statutului la data de 27 decembrie 2026.
 
 ### Trebuie să informez baroul dacă devin administrator de firmă?
 
