@@ -1,6 +1,6 @@
 ---
 title: "Avocat și administrator de firmă după Legea 118/2026: cum îți separi brandul, website-ul și conturile online"
-seo_title: "Avocat și administrator (Legea 118/2026): brand și website"
+seo_title: "Avocat și administrator Legea 118/2026: brand și website"
 date: "2026-12-27"
 date_modified: "2026-12-27"
 slug: "avocat-administrator-firma-legea-118-2026"
