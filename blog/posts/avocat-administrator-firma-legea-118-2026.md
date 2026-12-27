@@ -32,30 +32,6 @@ json_ld: |-
         "keywords": "avocat administrator societate, legea 118/2026, legea 51/1995, branding avocați, publicitate avocat"
       },
       {
-        "@type": "BreadcrumbList",
-        "@id": "https://solon.agency/blog/avocat-administrator-firma-legea-118-2026/#breadcrumb",
-        "itemListElement": [
-          {
-            "@type": "ListItem",
-            "position": 1,
-            "name": "Acasă",
-            "item": "https://solon.agency/"
-          },
-          {
-            "@type": "ListItem",
-            "position": 2,
-            "name": "Blog",
-            "item": "https://solon.agency/blog/"
-          },
-          {
-            "@type": "ListItem",
-            "position": 3,
-            "name": "Avocat și administrator de firmă după Legea 118/2026",
-            "item": "https://solon.agency/blog/avocat-administrator-firma-legea-118-2026/"
-          }
-        ]
-      },
-      {
         "@type": "FAQPage",
         "@id": "https://solon.agency/blog/avocat-administrator-firma-legea-118-2026/#faq",
         "mainEntity": [
@@ -80,7 +56,7 @@ json_ld: |-
             "name": "Pot promova firma pe website-ul de avocat sau în semnătura de e-mail a cabinetului?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Nu. Codul deontologic (art. 20 alin. (6)) interzice orice referire la funcții sau activități fără legătură cu exercitarea profesiei de avocat. Website-ul cabinetului, adresa de e-mail profesională și semnătura trebuie să rămână exclusive activității avocațiale. Firma trebuie să aibă website separat, e-mail separat și profiluri online separate."
+              "text": "Nu. Codul deontologic (art. 20 alin. (6)) interzice orice referire la funcții sau activități fără legătură cu exercitarea profesiei de avocat în comunicările cabinetului. Website-ul cabinetului, adresa de e-mail profesională și semnătura trebuie să rămână exclusive activității avocațiale. Se recomandă, în practică, un domeniu separat, conturi de e-mail distincte și profiluri online separate, astfel încât niciun canal al cabinetului să nu facă referire la firma comercială."
             }
           },
           {
@@ -101,7 +77,7 @@ json_ld: |-
 
 > **Informații generale, nu consultanță juridică. Verifică la baroul tău.**
 
-Legea nr. 118/2026, publicată în Monitorul Oficial nr. 550 din 3 iulie 2026 și în vigoare din 6 iulie 2026, a modificat Legea nr. 51/1995 privind organizarea și exercitarea profesiei de avocat. Efectul cel mai discutat: avocații pot deveni administratori sau acționari ai unor societăți comerciale. Dar funcția de administrator aduce cu ea o cerință la fel de fermă - separarea completă a identității digitale a cabinetului de cea a firmei. Acest ghid îți arată pas cu pas ce schimbă legea, unde se opresc permisiunile și cum construiești o prezență online distinctă pentru fiecare entitate.
+Legea nr. 118/2026, publicată în Monitorul Oficial nr. 550 din 3 iulie 2026 și în vigoare din 6 iulie 2026, a modificat Legea nr. 51/1995 privind organizarea și exercitarea profesiei de avocat. Efectul cel mai discutat: avocații pot deveni administratori sau acționari ai unor societăți comerciale. Dar funcția de administrator aduce cu ea și recomandarea practică de a separa identitatea digitală a cabinetului de cea a firmei. Acest ghid îți arată pas cu pas ce schimbă legea, unde se opresc permisiunile și cum construiești o prezență online distinctă pentru fiecare entitate.
 
 <div class="row justify-content-center my-4">
   <div class="col-md-9">
@@ -115,7 +91,7 @@ Legea nr. 118/2026 (MO nr. 550/03.07.2026, în vigoare din 06.07.2026) introduce
 
 > Din 6 iulie 2026, Legea nr. 118/2026 îți permite, ca avocat, să fii administrator sau membru în consiliul de administrație al unei societăți reglementate de Legea nr. 31/1990, precum și acționar, asociat sau asociat unic. Condițiile sunt diferite pentru fiecare situație. Pentru funcția de administrator sau de membru în consiliul de administrație (art. 16 lit. d¹) din Legea nr. 51/1995), obiectul de activitate al societății nu trebuie să aducă atingere principiilor fundamentale ale profesiei de avocat, inclusiv demnității, independenței și confidențialității profesionale, iar exercitarea funcției nu trebuie să genereze conflicte de interese cu profesia. Pentru calitatea de acționar, asociat sau asociat unic (art. 16 lit. d²)), societatea nu trebuie să aibă ca obiect activități incompatibile cu profesia, iar implicarea ta patrimonială nu trebuie să ducă la conflicte de interese ori la confuzie între patrimoniul profesional și cel comercial. În ambele cazuri, se aplică și condițiile prevăzute de Statut. Citește condițiile complete în textul legii înainte să iei o decizie.
 
-Legea reglementează, așa că, două calități distincte: una operativă (administrator sau consilier de administrație) și una patrimonială (acționar, asociat, asociat unic). Condițiile și restricțiile diferă pentru fiecare, iar Statutul profesiei adaugă cerințe suplimentare.
+Așadar, legea reglementează două calități distincte: una operativă (administrator sau membru în consiliul de administrație) și una patrimonială (acționar, asociat, asociat unic). Condițiile și restricțiile diferă pentru fiecare, iar Statutul profesiei adaugă cerințe suplimentare.
 
 ## 2. Statutul profesiei de avocat: situația la 27 decembrie 2026
 
@@ -131,11 +107,9 @@ Funcția de administrator nu te autorizează să desfășori orice activitate co
 
 > Atenție: exercitarea nemijlocită de fapte materiale de comerț rămâne incompatibilă cu profesia de avocat (art. 15 lit. c) din Legea nr. 51/1995).
 
-Practic, chiar dacă ești administrator al unui SRL, nu poți efectua personal operațiuni comerciale curente - negocierea și executarea contractelor de vânzare-cumpărare de mărfuri, activitățile de tip broker sau dealer, operațiunile de intermediere comercială directă. Societatea trebuie să funcționeze cu personal propriu pentru aceste activități, iar rolul tău de administrator se limitează la conducerea și reprezentarea legală a entității.
+Verifică cu baroul tău ce activități concrete intră sub incidența acestei incompatibilități pentru situația specifică a firmei pe care intenționezi să o administrezi.
 
 ## 4. Statutul: situație în așteptare
-
-Există un termen legal pentru actualizarea Statutului, dar acesta nu fusese respectat la momentul publicării acestui articol:
 
 > Legea trimite, pentru detalii, la Statutul profesiei de avocat, iar art. II din Legea nr. 118/2026 i-a cerut Consiliului UNBR să actualizeze Statutul în 90 de zile de la intrarea ei în vigoare. La verificarea din 27 decembrie 2026, nu am găsit publicată pe unbr.ro o hotărâre de actualizare a Statutului. Înainte să accepți o funcție într-o societate, întreabă baroul tău ce reguli aplică.
 
@@ -147,7 +121,7 @@ Funcția de administrator aduce cu ea o nouă complexitate în gestionarea activ
 
 > Registrul electronic al evidenței patrimoniului de afectațiune al avocaților (RPA) există din 29 mai 2018 și se accesează din contul de avocat de pe unbr.ro. Legea nr. 118/2026 permite ca patrimoniul de afectațiune să acopere și activitățile conexe prevăzute de Statut și precizează că înscrierea în registru este opozabilă terților. Ce înseamnă concret «activități conexe» urmează să stabilească Statutul.
 
-Înregistrarea în RPA este o procedură pe care o gestionezi din contul de avocat de pe unbr.ro. Opozabilitatea față de terți înseamnă că, în cazul unui litigiu sau al executării silite, creditorii activității comerciale nu pot urmări activele înscrise în RPA, deoarece acestea aparțin patrimoniului profesional, nu celui personal sau comercial.
+Înregistrarea în RPA este o procedură pe care o gestionezi din contul de avocat de pe unbr.ro. Legea prevede că înscrierea este opozabilă terților în condițiile prevăzute de lege; efectele concrete ale opozabilității depind de circumstanțele fiecărui caz.
 
 ## 6. Activele digitale ale cabinetului: ce aparține patrimoniului de afectațiune
 
@@ -194,24 +168,28 @@ Primul pas în separarea online este vizual. Dacă denumirea, logo-ul sau paleta
 
 - **Denumire diferită**: SRL-ul nu ar trebui să preia numele cabinetului. „Cabinet Avocat Ion Popescu” și „IP Consulting SRL” au denumiri distincte și nu se suprapun în percepția publicului.
 - **Logo diferit**: chiar dacă există un fir comun de stil personal, logo-ul cabinetului și cel al firmei nu trebuie să fie identice sau confundabile la prima vedere.
-- **Paletă cromatică separată**: utilizarea acelorași culori pentru ambele entități creează riscul de asociere vizuală neintenționate.
+- **Paletă cromatică separată**: utilizarea acelorași culori pentru ambele entități creează riscul de asociere vizuală neintentionată.
 - **Manual de brand separat**: documentul care definește regulile vizuale și de ton ale cabinetului nu trebuie să înglobeze firma comercială. Dacă nu ai încă un manual de brand pentru cabinet, poți citi despre ce conține și de ce este util în [ghidul despre manualul de brand pentru avocați](../ce-este-un-manual-de-brand-pentru-avocati/).
 
-Distincția vizuală nu este doar un aspect de comunicare. Ea susține și separarea juridică: o identitate vizuală comună poate fi interpretată ca o confundare intenționată a celor două entități, cu consecințe disciplinare pentru avocat.
+Identitățile vizuale distincte reduc riscul de confuzie în ochii clienților, al instanțelor și al publicului și susțin claritatea separării dintre activitățile celor două entități.
 
-## 9. Domeniu și website separat: regula fără excepții
+## 9. Domeniu și website: bune practici recomandate
 
-Domeniul website-ului cabinetului și al firmei trebuie să fie distincte. Nu există excepție de la această regulă, indiferent cât de strânsă este legătura personală dintre cele două entități.
+Codul deontologic (art. 20 alin. (6)) interzice referirile la firmă în comunicările cabinetului. Pentru a respecta această regulă în practică, se recomandă:
 
-**Reguli practice:**
+**Bune practici recomandate:**
 
-- **Domenii separate**: cabinet-popescu.ro și ipconsulting.ro, nu cabinet-popescu.ro cu o pagină dedicată firmei sau un subdomain al acesteia.
-- **Zero linkuri încrucișate**: nu lega din website-ul cabinetului spre website-ul firmei și invers. Nicio referire, nicio secțiune „Colaborare”, nicio mențiune tip „partener de afaceri” sau „proiect personal”.
-- **Pagina „Despre” a cabinetului**: descrie activitatea avocațială, specializările, baroul, forma de exercitare - fără nicio mențiune despre funcția de administrator sau despre denumirea SRL-ului.
-- **Footer-ul website-ului cabinetului**: include CUI-ul cabinetului sau al baroului, datele de contact avocațiale, linkuri spre politica de confidențialitate și termeni de utilizare - fără date de identificare ale firmei comerciale.
-- **Articolele de pe blog**: conținutul website-ului cabinetului rămâne exclusiv pe teme juridice și de interes pentru clienți. Ghidul despre [modificările aduse Legii 51/1995 prin propunerea B563/2026](../proiect-modificare-legea-51-1995-website-avocat/) este un exemplu de conținut adecvat pe website-ul unui cabinet. Subiectele comerciale ale firmei nu au locul acolo.
+- **Domenii separate**: un domeniu distinct pentru cabinet (ex: cabinet-popescu.ro) și unul separat pentru firmă. Un subdomain al aceluiași domeniu sau o pagină dedicată firmei pe website-ul cabinetului nu sunt recomandate.
+- **Fără trimiteri de la cabinet spre firmă**: website-ul cabinetului nu ar trebui să conțină linkuri spre website-ul firmei, mențiuni în pagina „Despre" sau în footer și secțiuni de tip „Colaborare" sau „Proiecte personale".
+- **Pagina „Despre" a cabinetului**: descrie activitatea avocațială, specializările, baroul, forma de exercitare — fără mențiuni despre funcția de administrator sau despre denumirea SRL-ului.
+- **Footer-ul website-ului cabinetului**: include CUI-ul cabinetului sau al baroului, datele de contact avocațiale, linkuri spre politica de confidențialitate și termeni de utilizare — fără date de identificare ale firmei comerciale.
+- **Articolele de pe blog**: conținutul website-ului cabinetului rămâne exclusiv pe teme juridice de interes pentru clienți. Subiectele comerciale ale firmei nu au locul acolo.
 
 Ghidul despre [domeniu și email profesional pentru cabinet de avocat](../domeniu-email-profesional-cabinet-avocat/) explică și cum să gestionezi înregistrarea, transferul și reînnoirea domeniului astfel încât acesta să rămână în proprietatea avocatului sau cabinetului, nu a unor terți.
+
+### Notă: Legea 118/2026 și propunerea legislativă B563/2026 sunt acte distincte
+
+Legea nr. 118/2026 este în vigoare din 6 iulie 2026 și a modificat deja Legea nr. 51/1995. Propunerea legislativă B563/2026 este un act separat, aflat în procedură parlamentară la data publicării acestui articol — nu a intrat în vigoare și nu se confundă cu Legea 118/2026. Dacă publici pe blog articole despre modificările propuse ale Legii 51/1995, precizează clar că este o propunere, nu o lege în vigoare. Un ghid despre [ce poate însemna propunerea de modificare a Legii 51/1995 pentru website-ul tău](../proiect-modificare-legea-51-1995-website-avocat/) este disponibil pe blog.
 
 ## 10. E-mail și semnătură electronică
 
@@ -222,9 +200,9 @@ Separarea e-mailului decurge direct din separarea domeniului și este la fel de 
 - **Cont de e-mail dedicat cabinetului**: ion.popescu@cabinet-popescu.ro sau contact@cabinet-popescu.ro - exclusiv pentru comunicările avocațiale cu clienții și cu instanțele.
 - **Cont de e-mail separat pentru firmă**: contact@ipconsulting.ro - strict pentru corespondența comercială.
 - **Semnătura e-mailului cabinetului**: include denumirea cabinetului, calitatea de avocat, baroul de care aparții, datele de contact avocațiale și linkul spre website-ul cabinetului. Nu include funcția de administrator, denumirea SRL-ului sau date de contact ale firmei.
-- **Semnătura e-mailului firmei**: include denumirea SRL-ului, funcția de administrator, datele de contact comerciale și website-ul firmei. Nu include calitatea de avocat sau date ale cabinetului.
+- **Semnătura e-mailului firmei**: se recomandă să includă denumirea SRL-ului, funcția de administrator și datele de contact comerciale — fără a amesteca date ale cabinetului sau ale activității avocațiale.
 
-Folosirea unui singur cont de e-mail pentru ambele activități ridică probleme serioase de secretul profesional: corespondența cu clienții avocațiali poate ajunge pe infrastructura comercială, accesibilă unor terți (angajați ai firmei, parteneri de afaceri, audituri).
+Folosirea unui singur cont de e-mail pentru ambele activități ridică probleme serioase legate de secretul profesional: corespondența cu clienții avocațiali poate ajunge pe infrastructura comercială, accesibilă unor terți (angajați ai firmei, parteneri de afaceri, audituri).
 
 ## 11. Conturi online, social media și Google Business Profile
 
@@ -234,7 +212,7 @@ Separarea trebuie extinsă la toate platformele digitale unde ești prezent cu o
 
 - Pagina de Facebook, profilul de LinkedIn și contul de Instagram al cabinetului sunt dedicate exclusiv activității avocațiale.
 - Firma comercială are profiluri proprii, distincte, administrate sub un alt cont sau pagină.
-- Nu menționezi pe paginile cabinetului că ești administrator la o anumită firmă și invers.
+- Nu menționezi pe paginile cabinetului că ești administrator la o anumită firmă.
 - Postările și articolele distribuite pe profilul de avocat nu fac referire la activitățile sau produsele firmei.
 
 **Google Business Profile:**
@@ -288,7 +266,7 @@ Statutul profesiei de avocat (art. 29 alin. (3), în vigoare la 27 decembrie 202
 
 ### Pot promova firma pe website-ul de avocat sau în semnătura de e-mail a cabinetului?
 
-Nu. Codul deontologic (art. 20 alin. (6)) interzice orice referire la funcții sau activități fără legătură cu exercitarea profesiei de avocat. Website-ul cabinetului, adresa de e-mail profesională și semnătura trebuie să rămână exclusive activității avocațiale. Firma trebuie să aibă website separat, e-mail separat și profiluri online separate.
+Nu. Codul deontologic (art. 20 alin. (6)) interzice orice referire la funcții sau activități fără legătură cu exercitarea profesiei de avocat în comunicările cabinetului. Website-ul cabinetului, adresa de e-mail profesională și semnătura trebuie să rămână exclusive activității avocațiale. Se recomandă, în practică, un domeniu separat, conturi de e-mail distincte și profiluri online separate, astfel încât niciun canal al cabinetului să nu facă referire la firma comercială.
 
 ### Ce este RPA și trebuie să îl actualizez dacă devin administrator?
 
@@ -307,15 +285,15 @@ RPA (Registrul Electronic al Patrimoniului de Afectațiune al avocaților) se ac
 
 Legea nr. 118/2026 aduce o flexibilitate reală pentru avocații care vor să fie implicați și în mediul de afaceri. Funcția de administrator sau calitatea de acționar nu mai sunt automat incompatibile cu profesia.
 
-Dar această flexibilitate vine cu o cerință clară: separarea completă și riguroasă a celor două entități în mediul digital.
+Dar această flexibilitate vine cu o recomandare practică clară: separarea identității digitale a celor două entități.
 
-Concret, separarea presupune:
-- Website și domeniu separate pentru cabinet și pentru firmă, fără linkuri sau mențiuni reciproce
+Concret, se recomandă:
+- Website și domeniu separate pentru cabinet și pentru firmă, fără trimiteri de la cabinet spre firmă
 - E-mail și semnătură electronică distincte pentru fiecare activitate
 - Profiluri separate pe toate platformele (LinkedIn, Facebook, Google Business Profile)
 - Date structurate Schema.org curate, fără a lega entitățile
-- Active digitale separate în RPA - exclusiv cele avocațiale
-- Nicio referire despre firmă pe canalele cabinetului și invers
+- Active digitale separate în RPA — exclusiv cele avocațiale
+- Niciun canal al cabinetului să nu facă referire la firma comercială
 
 Provocarea tehnică nu stă în a înregistra un nou domeniu sau a deschide un alt cont de e-mail. Stă în a construi și a menține o identitate vizuală și digitală coerentă pentru fiecare entitate, astfel încât clienții, baroul și publicul larg să nu le confunde niciodată.
 
@@ -323,6 +301,5 @@ Dacă dorești să implementezi un website profesional pentru cabinetul tău, ad
 
 ---
 
-> *Prezentul articol are un caracter pur informativ și educațional și nu constituie consultanță juridică în sensul Legii nr. 51/1995. Informațiile reflectă situația la data de 27 decembrie 2026. Pentru asistență personalizată, consultați un avocat specializat și baroul dumneavoastră.*
+> *Prezentul articol are un caracter pur informativ și educațional și nu constituie consultanță juridică în sensul Legii nr. 51/1995. Informațiile reflectă situația la data de 27 decembrie 2026. Pentru asistență personalizată, consultă un avocat specializat și baroul tău.*
 
-<!-- AI-Assisted Content | Verified by SOLON Editorial | Model: Gemini / Claude | Compliance: EU AI Act Art. 50 -->
