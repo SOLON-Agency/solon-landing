@@ -40,7 +40,7 @@ json_ld: |-
             "name": "Pot fi avocat și administrator de firmă în același timp după Legea 118/2026?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Da, din 6 iulie 2026 Legea nr. 118/2026 permite avocaților să fie administratori sau membri în consiliul de administrație al unei societăți reglementate de Legea nr. 31/1990, cu condiția ca obiectul de activitate al societății să nu aducă atingere principiilor fundamentale ale profesiei și exercitarea funcției să nu genereze conflicte de interese. Verifică cu baroul tău înainte de a accepta funcția, deoarece nu am găsit publicată o actualizare a Statutului la data de 27 decembrie 2026."
+              "text": "Da, din 6 iulie 2026 Legea nr. 118/2026 permite avocaților să fie administratori sau membri în consiliul de administrație al unei societăți reglementate de Legea nr. 31/1990, cu condiția ca obiectul de activitate al societății să nu aducă atingere principiilor fundamentale ale profesiei și exercitarea funcției să nu genereze conflicte de interese. Verifică cu baroul tău înainte de a accepta funcția: la verificarea din 27 decembrie 2026, Statutul profesiei de avocat publicat pe unbr.ro nu fusese încă pus de acord cu Legea nr. 118/2026."
             }
           },
           {
@@ -142,7 +142,7 @@ Patrimoniul de afectațiune include nu doar mobilierul și echipamentele fizice,
 - Conturile de e-mail ale firmei
 - Platformele de gestiune comercială
 
-Mixarea acestor active digitale ridică probleme serioase: datele clienților ajung pe infrastructura comercială, secretul profesional poate fi compromis, iar separarea patrimoniului - necesară pentru opozabilitate față de terți - devine imposibil de dovedit.
+Mixarea acestor active digitale ridică probleme serioase: datele clienților ajung pe infrastructura comercială, secretul profesional poate fi compromis, iar separarea dintre bunurile cabinetului și cele ale firmei devine greu de dovedit.
 
 ## 7. De ce funcția de administrator nu schimbă regulile de publicitate ale cabinetului
 
@@ -189,7 +189,7 @@ Ghidul despre [domeniu și email profesional pentru cabinet de avocat](../domeni
 
 ### Notă: Legea 118/2026 și propunerea legislativă B563/2026 sunt acte distincte
 
-Legea nr. 118/2026 este în vigoare din 6 iulie 2026 și a modificat deja Legea nr. 51/1995. Propunerea legislativă B563/2026 este un act separat, aflat în procedură parlamentară la data publicării acestui articol — nu a intrat în vigoare și nu se confundă cu Legea 118/2026. Dacă publici pe blog articole despre modificările propuse ale Legii 51/1995, precizează clar că este o propunere, nu o lege în vigoare. Un ghid despre [ce poate însemna propunerea de modificare a Legii 51/1995 pentru website-ul tău](../proiect-modificare-legea-51-1995-website-avocat/) este disponibil pe blog.
+Legea nr. 118/2026 este în vigoare din 6 iulie 2026 și a modificat deja Legea nr. 51/1995. Propunerea legislativă B563/2026 (L653/2026 la Senat) este separată de Legea nr. 118/2026. Se află în dezbatere la comisiile permanente ale Senatului și nu este lege în vigoare (stadiu verificat la 27.12.2026). Dacă publici pe blog articole despre modificările propuse ale Legii 51/1995, precizează clar că este o propunere, nu o lege în vigoare. Un ghid despre [ce poate însemna propunerea de modificare a Legii 51/1995 pentru website-ul tău](../proiect-modificare-legea-51-1995-website-avocat/) este disponibil pe blog.
 
 ## 10. E-mail și semnătură electronică
 
@@ -254,11 +254,13 @@ Folosește tabelul de mai jos pentru a verifica periodic că separarea digitală
 
 Verifică acest tabel de fiecare dată când adaugi un canal nou sau când actualizezi semnăturile și profilurile de pe platformele digitale.
 
+*Notă: coloanele „Linkuri încrucișate" și „Mențiuni reciproce" pentru Societatea comercială sunt marcate ca „Nerecomandate" — reprezintă practici de evitat din perspectiva clarității, nu interdicții impuse firmei de Codul deontologic al avocaților.*
+
 ## 13. Întrebări frecvente
 
 ### Pot fi avocat și administrator de firmă în același timp după Legea 118/2026?
 
-Da, din 6 iulie 2026 Legea nr. 118/2026 permite avocaților să fie administratori sau membri în consiliul de administrație al unei societăți reglementate de Legea nr. 31/1990, cu condiția ca obiectul de activitate al societății să nu aducă atingere principiilor fundamentale ale profesiei și exercitarea funcției să nu genereze conflicte de interese. Verifică cu baroul tău înainte de a accepta funcția, deoarece nu am găsit publicată o actualizare a Statutului la data de 27 decembrie 2026.
+Da, din 6 iulie 2026 Legea nr. 118/2026 permite avocaților să fie administratori sau membri în consiliul de administrație al unei societăți reglementate de Legea nr. 31/1990, cu condiția ca obiectul de activitate al societății să nu aducă atingere principiilor fundamentale ale profesiei și exercitarea funcției să nu genereze conflicte de interese. Verifică cu baroul tău înainte de a accepta funcția: la verificarea din 27 decembrie 2026, Statutul profesiei de avocat publicat pe unbr.ro nu fusese încă pus de acord cu Legea nr. 118/2026.
 
 ### Trebuie să informez baroul dacă devin administrator de firmă?
 
@@ -283,7 +285,7 @@ RPA (Registrul Electronic al Patrimoniului de Afectațiune al avocaților) se ac
 
 ## 15. Concluzie
 
-Legea nr. 118/2026 aduce o flexibilitate reală pentru avocații care vor să fie implicați și în mediul de afaceri. Funcția de administrator sau calitatea de acționar nu mai sunt automat incompatibile cu profesia.
+Legea nr. 118/2026 aduce o flexibilitate reală pentru avocații care vor să fie implicați și în mediul de afaceri. Legea permite acum, în anumite condiții, funcția de administrator sau de membru în consiliul de administrație, precum și calitatea de acționar, asociat sau asociat unic.
 
 Dar această flexibilitate vine cu o recomandare practică clară: separarea identității digitale a celor două entități.
 
