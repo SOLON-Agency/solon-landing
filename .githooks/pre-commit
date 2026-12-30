@@ -70,7 +70,7 @@ git add programare/index.html
 # Stage only the HTML files this sync rewrites.
 siavoice_changed="$(node scripts/sync-siavoice-widget.js --print-changed)"
 if [ -n "$siavoice_changed" ]; then
-  printf '%s\n' "$siavoice_changed" | xargs -r git add --
+  printf '%s\n' "$siavoice_changed" | xargs -r -d '\n' git add --
 fi
 
 node scripts/update-sitemap.js

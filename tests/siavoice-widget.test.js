@@ -13,8 +13,46 @@ const {
 } = require("../scripts/sync-siavoice-widget");
 const { renderPage } = require("../scripts/build-shortlinks");
 
+/** George's exact tag. Kept here so the page check does not trust the sync script. */
+const EXPECTED_SIAVOICE_TAG =
+  '<script src="https://app.siavoice.ai/widget/w.js" data-key="pk_CqzLO7pj__1fmsyyHfD-jKUD" async></script>';
+
 const root = path.join(__dirname, "..");
 const SKIP_SCAN_DIRS = new Set([".git", "node_modules", "assets", "scripts", "tests", "docs"]);
+
+/**
+ * @param {string} rel
+ * @returns {boolean}
+ */
+const skipProductionScan = (rel) =>
+  rel === "templates/list.html" || rel === "templates/post.html" || rel.startsWith("tests/");
+
+/**
+ * @param {string} html
+ * @returns {number}
+ */
+const countExactTags = (html) => html.split(EXPECTED_SIAVOICE_TAG).length - 1;
+
+/**
+ * @param {string} html
+ * @returns {number}
+ */
+const countWidgetLoads = (html) => {
+  const matches = html.match(
+    /<script\b[^>]*\bsrc\s*=\s*["']https:\/\/app\.siavoice\.ai\/widget\/w\.js["'][^>]*>/giu,
+  );
+  return matches ? matches.length : 0;
+};
+
+/**
+ * @param {string} html
+ * @returns {boolean}
+ */
+const exactTagIsImmediatelyBeforeBodyClose = (html) => {
+  const close = html.search(/<\/body>/iu);
+  if (close === -1) return false;
+  return html.slice(0, close).replace(/\s+$/u, "").endsWith(EXPECTED_SIAVOICE_TAG);
+};
 
 /**
  * @returns {string[]}
@@ -43,13 +81,15 @@ const productionHtmlFiles = () => {
 test("ensureSiavoiceWidget inserts the exact tag once before </body>", () => {
   const html = "<html><body>\n  <p>Hi</p>\n</body>\n</html>\n";
   const next = ensureSiavoiceWidget(html);
-  assert.equal(countWidgetTags(next), 1);
-  assert.equal(widgetIsImmediatelyBeforeBodyClose(next), true);
+  assert.equal(SIAVOICE_WIDGET_TAG, EXPECTED_SIAVOICE_TAG);
+  assert.equal(countExactTags(next), 1);
+  assert.equal(exactTagIsImmediatelyBeforeBodyClose(next), true);
   assert.equal(ensureSiavoiceWidget(next), next);
-  const duplicated = `${SIAVOICE_WIDGET_TAG}\n${next}`;
+  const duplicated = `${EXPECTED_SIAVOICE_TAG}\n${next}`;
   const cleaned = ensureSiavoiceWidget(duplicated);
-  assert.equal(countWidgetTags(cleaned), 1);
-  assert.equal(widgetIsImmediatelyBeforeBodyClose(cleaned), true);
+  assert.equal(countExactTags(cleaned), 1);
+  assert.equal(countWidgetLoads(cleaned), 1);
+  assert.equal(exactTagIsImmediatelyBeforeBodyClose(cleaned), true);
 });
 
 test("sync skips tests and blog body fragments", () => {
@@ -69,26 +109,23 @@ test("every production HTML page includes the SiaVoice widget once before </body
   let scanned = 0;
   for (const file of files) {
     const rel = path.relative(root, file).replace(/\\/gu, "/");
-    if (shouldSkipSiavoiceSync(rel)) continue;
+    if (skipProductionScan(rel)) continue;
     const html = fs.readFileSync(file, "utf8");
     if (!/<\/body>/iu.test(html)) {
       failures.push(`${rel}: missing </body>`);
       continue;
     }
     scanned += 1;
-    const count = countWidgetTags(html);
-    if (count !== 1) {
-      failures.push(`${rel}: widget count ${count}, expected 1`);
+    const exactCount = countExactTags(html);
+    if (exactCount !== 1) {
+      failures.push(`${rel}: exact widget tag count ${exactCount}, expected 1`);
     }
-    const hostLoads = html.match(/<script\b[^>]*\bsrc=["']https:\/\/app\.siavoice\.ai\/widget\/w\.js["'][^>]*>/giu) || [];
-    if (hostLoads.length !== 1) {
-      failures.push(`${rel}: SiaVoice script loads ${hostLoads.length}, expected 1`);
+    const loadCount = countWidgetLoads(html);
+    if (loadCount !== 1) {
+      failures.push(`${rel}: SiaVoice script loads ${loadCount}, expected 1`);
     }
-    if (!widgetIsImmediatelyBeforeBodyClose(html)) {
-      failures.push(`${rel}: widget is not immediately before </body>`);
-    }
-    if (!html.includes(SIAVOICE_WIDGET_TAG)) {
-      failures.push(`${rel}: missing exact widget tag`);
+    if (!exactTagIsImmediatelyBeforeBodyClose(html)) {
+      failures.push(`${rel}: exact widget tag is not immediately before </body>`);
     }
   }
 
@@ -98,16 +135,18 @@ test("every production HTML page includes the SiaVoice widget once before </body
 
 test("blog layout and short-link generator emit the widget tag", () => {
   const layout = fs.readFileSync(path.join(root, "templates/layout.html"), "utf8");
-  assert.equal(countWidgetTags(layout), 1);
-  assert.equal(widgetIsImmediatelyBeforeBodyClose(layout), true);
+  assert.equal(countExactTags(layout), 1);
+  assert.equal(countWidgetLoads(layout), 1);
+  assert.equal(exactTagIsImmediatelyBeforeBodyClose(layout), true);
 
   const page = renderPage(
     { id: "one", destination: "https://example.com/one", path: "one" },
     "",
   );
-  assert.equal(countWidgetTags(page), 1);
-  assert.equal(widgetIsImmediatelyBeforeBodyClose(page), true);
-  assert.match(page, /async><\/script>\n<\/body>/);
+  assert.equal(countExactTags(page), 1);
+  assert.equal(countWidgetLoads(page), 1);
+  assert.equal(exactTagIsImmediatelyBeforeBodyClose(page), true);
+  assert.equal(page.includes(`${EXPECTED_SIAVOICE_TAG}\n</body>`), true);
 });
 
 test("report-only CSP and Permissions-Policy allow the SiaVoice widget", () => {
