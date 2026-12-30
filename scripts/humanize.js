@@ -56,6 +56,7 @@ const PROTECTED_TOKEN = "__HUMANIZE_PROTECTED_";
  */
 const LEGAL_CLEARED_HUMANIZE_SKIP_FILENAMES = [
   "banner-cookies-website-cabinet.md",
+  "ghid-ai-pentru-avocati-dosare-instante-romania.md",
   "proiect-modificare-legea-51-1995-website-avocat.md",
   "viteza-website-avocat.md",
 ];
@@ -414,17 +415,17 @@ const rules = [
     replacement: "în schimb",
     preserveCase: true,
   },
+  // Drop the parenthetical only. Replacing "de asemenea," with "și" after a
+  // comma produced "necesare, și informarea".
   {
     name: "Scurteaza «de asemenea»",
-    pattern: boundedPhrase("de asemenea,"),
-    replacement: "și",
-    preserveCase: true,
+    pattern: /,\s*de asemenea,\s*/giu,
+    replacement: ", ",
   },
   {
     name: "Scurteaza «totodata»",
-    pattern: boundedPhrase("totodată,"),
-    replacement: "și",
-    preserveCase: true,
+    pattern: /,\s*totodată,\s*/giu,
+    replacement: ", ",
   },
   {
     name: "Scurteaza «pe langa aceasta»",
@@ -500,12 +501,9 @@ const rules = [
     replacement: "pentru",
     preserveCase: true,
   },
-  {
-    name: "Transforma «in scopul»",
-    pattern: boundedPhrase("în scopul"),
-    replacement: "pentru",
-    preserveCase: true,
-  },
+  // "în scopul" takes a genitive noun ("protecției"). Replacing it with
+  // "pentru" leaves the genitive in place ("pentru protecției").
+
   {
     name: "Transforma «prin intermediul»",
     pattern: boundedPhrase("prin intermediul"),

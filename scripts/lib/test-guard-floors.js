@@ -22,7 +22,7 @@ const MIN_REGISTERED_TESTS_BY_FILE = {
   "homepage-sheets-privacy.test.js": 29,
   "html-integrity.test.js": 5,
   "html-validate.test.js": 11,
-  "humanize.test.js": 24,
+  "humanize.test.js": 25,
   "indexnow.test.js": 18,
   "json-ld-injection.test.js": 17,
   "jsonld.test.js": 2,
@@ -48,7 +48,7 @@ const MIN_REGISTERED_TESTS_BY_FILE = {
   "unsubscribe-privacy.test.js": 5,
 };
 
-const MIN_TOTAL_REGISTERED_TESTS = 525;
+const MIN_TOTAL_REGISTERED_TESTS = 526;
 
 /**
  * @param {{ MIN_REGISTERED_TESTS_BY_FILE?: unknown, MIN_TOTAL_REGISTERED_TESTS?: unknown }} floors

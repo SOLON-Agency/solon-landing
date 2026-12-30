@@ -249,6 +249,10 @@ test("requiring humanize.js does not read from the filesystem", () => {
 test("humanize.js exports skip set and humanizeMarkdown rewrites jargon in memory", () => {
   assert.equal(HUMANIZE_SKIP_FILENAMES.has(SKIP_LISTED_FILENAME), true);
   assert.equal(HUMANIZE_SKIP_FILENAMES.has("viteza-website-avocat.md"), true);
+  assert.equal(
+    HUMANIZE_SKIP_FILENAMES.has("ghid-ai-pentru-avocati-dosare-instante-romania.md"),
+    true,
+  );
   const { updated, counts } = humanizeMarkdown(JARGON_FIXTURE);
   assert.ok(counts.size > 0);
   assert.doesNotMatch(updated, /utilizată/u);
@@ -601,6 +605,27 @@ test("isPathInsideRealPostsDir rejects a sibling directory that shares a path pr
     fs.rmSync(evilDir, { recursive: true, force: true });
     fs.rmSync(postsDir, { recursive: true, force: true });
   }
+});
+
+test("humanize.js keeps comma parentheticals and genitive «în scopul» grammatical", () => {
+  const source = `---
+title: "Grammar probe"
+date: "2026-01-01"
+slug: "grammar-probe"
+description: "Humanize grammar probe."
+categories: ["test"]
+tags: ["test"]
+---
+
+Sunt necesare, de asemenea, informarea corectă a persoanelor.
+
+Ascunderea datelor personale în scopul protecției acestora nu trebuie să modifice probele.
+`;
+  const { updated } = humanizeMarkdown(source);
+  assert.match(updated, /Sunt necesare, informarea corectă a persoanelor\./u);
+  assert.doesNotMatch(updated, /necesare, și informarea/u);
+  assert.match(updated, /în scopul protecției acestora/u);
+  assert.doesNotMatch(updated, /pentru protecției/u);
 });
 
 test("humanize.js still humanizes unlisted post sources", () => {
