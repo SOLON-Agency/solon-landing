@@ -415,18 +415,9 @@ const rules = [
     replacement: "în schimb",
     preserveCase: true,
   },
-  // Drop the parenthetical only. Replacing "de asemenea," with "și" after a
-  // comma produced "necesare, și informarea".
-  {
-    name: "Scurteaza «de asemenea»",
-    pattern: /,\s*de asemenea,\s*/giu,
-    replacement: ", ",
-  },
-  {
-    name: "Scurteaza «totodata»",
-    pattern: /,\s*totodată,\s*/giu,
-    replacement: ", ",
-  },
+  // Leave "de asemenea" and "totodată" in place. Replacing "de asemenea,"
+  // with "și" produced "necesare, și informarea", and dropping the
+  // parenthetical left "necesare, informarea".
   {
     name: "Scurteaza «pe langa aceasta»",
     pattern: boundedPhrase("pe lângă aceasta"),

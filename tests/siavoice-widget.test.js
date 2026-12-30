@@ -80,6 +80,10 @@ test("every production HTML page includes the SiaVoice widget once before </body
     if (count !== 1) {
       failures.push(`${rel}: widget count ${count}, expected 1`);
     }
+    const hostLoads = html.match(/<script\b[^>]*\bsrc=["']https:\/\/app\.siavoice\.ai\/widget\/w\.js["'][^>]*>/giu) || [];
+    if (hostLoads.length !== 1) {
+      failures.push(`${rel}: SiaVoice script loads ${hostLoads.length}, expected 1`);
+    }
     if (!widgetIsImmediatelyBeforeBodyClose(html)) {
       failures.push(`${rel}: widget is not immediately before </body>`);
     }

@@ -622,8 +622,9 @@ Sunt necesare, de asemenea, informarea corectă a persoanelor.
 Ascunderea datelor personale în scopul protecției acestora nu trebuie să modifice probele.
 `;
   const { updated } = humanizeMarkdown(source);
-  assert.match(updated, /Sunt necesare, informarea corectă a persoanelor\./u);
+  assert.match(updated, /Sunt necesare, de asemenea, informarea corectă a persoanelor\./u);
   assert.doesNotMatch(updated, /necesare, și informarea/u);
+  assert.doesNotMatch(updated, /necesare, informarea/u);
   assert.match(updated, /în scopul protecției acestora/u);
   assert.doesNotMatch(updated, /pentru protecției/u);
 });

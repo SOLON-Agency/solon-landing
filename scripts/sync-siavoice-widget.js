@@ -146,6 +146,13 @@ const main = () => {
     console.log("sync-siavoice-widget: every production page already has the widget tag");
     return;
   }
+  if (process.argv.includes("--print-changed")) {
+    for (const rel of result.changed) {
+      console.log(rel);
+    }
+    console.error(`sync-siavoice-widget: updated ${result.changed.length} file(s)`);
+    return;
+  }
   console.log(`sync-siavoice-widget: updated ${result.changed.length} file(s)`);
 };
 
