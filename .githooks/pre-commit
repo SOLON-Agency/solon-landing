@@ -66,5 +66,9 @@ git ls-files | grep -E '\.html$' | xargs -r git add
 node scripts/sync-programare-alias.js
 git add programare/index.html
 
+# SiaVoice widget: last tag before </body> on every production HTML page
+node scripts/sync-siavoice-widget.js
+git ls-files | grep -E '\.html$' | xargs -r git add
+
 node scripts/update-sitemap.js
 git add sitemap.xml

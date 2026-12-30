@@ -505,6 +505,7 @@ location.replace(mergeQuery(D,location.search,location.hash));
 ${LOGO_SVG}
 <div class="l" aria-hidden="true"></div>
 <a class="w" href="${dest}" aria-label="Mergi la pagina destinație">SOLON</a>
+<script src="https://app.siavoice.ai/widget/w.js" data-key="pk_CqzLO7pj__1fmsyyHfD-jKUD" async></script>
 </body>
 </html>
 `;
