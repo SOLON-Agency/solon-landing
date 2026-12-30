@@ -11,7 +11,7 @@ Do not scatter extra `Header` directives in nested `.htaccess` files.
 | `Strict-Transport-Security` | `max-age=31536000; includeSubDomains` | **No `preload`.** `includeSubDomains` kept after verifying HTTPS on `dosargpt.solon.agency` and `link.solon.agency`. |
 | `X-Content-Type-Options` | `nosniff` | |
 | `Referrer-Policy` | `strict-origin-when-cross-origin` | Sends origin (not full URL) on HTTPS cross-origin requests so analytics still work. |
-| `Permissions-Policy` | `camera=(), microphone=(), geolocation=(), payment=()` | Stripe today is Payment Links (`buy.stripe.com` navigations), not embedded Checkout. If Checkout is ever embedded, allow `payment` for that origin. |
+| `Permissions-Policy` | `camera=(), microphone=("https://app.siavoice.ai"), geolocation=(), payment=()` | Stripe today is Payment Links (`buy.stripe.com` navigations), not embedded Checkout. If Checkout is ever embedded, allow `payment` for that origin. Microphone is allowed only for the SiaVoice voice iframe (`allow="microphone; autoplay"`). |
 | `X-Frame-Options` | `SAMEORIGIN` | Enforced clickjacking control. |
 | `Content-Security-Policy` | `frame-ancestors 'self'` | Enforced. Report-Only cannot apply `frame-ancestors`. |
 | `Content-Security-Policy-Report-Only` | Full allowlist + `report-uri` / `report-to` | Phase 1. Does not block. Collector URL is a **placeholder** until George provides one. |
@@ -94,6 +94,7 @@ Verified from HTML/JS in this repo (non-vendor), plus the live script bodies for
 | Cloudflare Turnstile (#31) | `challenges.cloudflare.com` | script, style, img, connect, frame, worker |
 | NETOPIA / ANPC widget | Script `mny.ro/npId.js` injects an SVG from `mny.ro`. `anpc.ro` is a text link; logos are first-party under `/assets/img/` | script, img, connect |
 | demoanaf.ro verified badge | `verified.js` + `GET /api/verified/badge/49995463` (`credentials: 'omit'`). Not consent-gated; see `docs/demoanaf-badge.md` if the API adds `features.consent.enabled`. | script, connect |
+| SiaVoice helpdesk widget | Parent loads `https://app.siavoice.ai/widget/w.js`, fetches `/api/public/helpdesk/w/<key>/config`, and may load `/widget/w-voice.js`. Chat and voice UIs are iframes on the same origin. The iframe documents enforce their own CSP (including ElevenLabs / Soniox websockets). Parent `style-src` already allows `'unsafe-inline'` for the shadow-DOM stylesheet. | script, connect, frame |
 | Fireworks (inner pages) | `'self'` (`assets/js/vendor/fireworks-js/`, incl. `LICENSE.txt`) | script |
 | Before/after slider (Marinău) | `unpkg.com` | script |
 | Case-study screenshots | `i.ibb.co` | img |

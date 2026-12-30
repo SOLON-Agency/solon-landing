@@ -5,6 +5,7 @@ const MIN_REGISTERED_TESTS_BY_FILE = {
   "append-blog-google-sheets.test.js": 8,
   "apps-script-brevo.test.js": 22,
   "assert-test-files.test.js": 16,
+  "blog-og-article.test.js": 3,
   "blog-schema.test.js": 3,
   "brevo-tracker.test.js": 7,
   "consent.test.js": 63,
@@ -13,15 +14,15 @@ const MIN_REGISTERED_TESTS_BY_FILE = {
   "error-pages.test.js": 12,
   "feedback-form-prefill.test.js": 33,
   "feedback-privacy.test.js": 2,
-  "forms.test.js": 35,
+  "forms.test.js": 38,
   "ga-collect-transport.test.js": 6,
   "ga-measurement-id.test.js": 4,
   "gtag-browser.test.js": 13,
   "gtag-datalayer.test.js": 2,
   "homepage-sheets-privacy.test.js": 29,
-  "html-integrity.test.js": 4,
+  "html-integrity.test.js": 5,
   "html-validate.test.js": 11,
-  "humanize.test.js": 24,
+  "humanize.test.js": 25,
   "indexnow.test.js": 18,
   "json-ld-injection.test.js": 17,
   "jsonld.test.js": 2,
@@ -31,12 +32,14 @@ const MIN_REGISTERED_TESTS_BY_FILE = {
   "no-jsdelivr-cdn.test.js": 1,
   "partners.test.js": 4,
   "price-toggle.test.js": 3,
-  "pricing.test.js": 26,
+  "pricing.test.js": 33,
   "puppeteer-ga-intercept.test.js": 2,
   "self-hosted-fonts.test.js": 3,
+  "seo-indexation.test.js": 5,
   "shortlinks-hit.test.js": 2,
   "shortlinks.test.js": 26,
-  "sitemap.test.js": 7,
+  "siavoice-widget.test.js": 5,
+  "sitemap.test.js": 8,
   "stamp-asset-refs.test.js": 6,
   "support-chat.test.js": 5,
   "tracking-snippets.test.js": 16,
@@ -45,7 +48,7 @@ const MIN_REGISTERED_TESTS_BY_FILE = {
   "unsubscribe-privacy.test.js": 5,
 };
 
-const MIN_TOTAL_REGISTERED_TESTS = 500;
+const MIN_TOTAL_REGISTERED_TESTS = 526;
 
 /**
  * @param {{ MIN_REGISTERED_TESTS_BY_FILE?: unknown, MIN_TOTAL_REGISTERED_TESTS?: unknown }} floors

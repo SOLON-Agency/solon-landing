@@ -66,5 +66,12 @@ git ls-files | grep -E '\.html$' | xargs -r git add
 node scripts/sync-programare-alias.js
 git add programare/index.html
 
+# SiaVoice widget: last tag before </body> on every production HTML page.
+# Stage only the HTML files this sync rewrites.
+siavoice_changed="$(node scripts/sync-siavoice-widget.js --print-changed)"
+if [ -n "$siavoice_changed" ]; then
+  printf '%s\n' "$siavoice_changed" | xargs -r -d '\n' git add --
+fi
+
 node scripts/update-sitemap.js
 git add sitemap.xml
